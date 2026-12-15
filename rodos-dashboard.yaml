@@ -1,0 +1,350 @@
+title: Rodos
+views:
+  - title: Rodos
+    path: rodos
+    icon: mdi:solar-power-variant
+    type: sections
+    max_columns: 3
+    header:
+      card:
+        type: markdown
+        text_only: true
+        content: >-
+          ## ☀️ {{
+          states('sensor.smartsolar_charger_mppt_100_20_48v_id_288_pv_yield_power')
+          | int(0) }} W · 🔋 {{ states('sensor.monitor_akumulatora_charge') |
+          int(0) }}% · {{ states('sensor.monitor_akumulatora_dc_bus_voltage') |
+          float(0) | round(2) }} V · CTEK {{ 'wł.' if
+          is_state('switch.cetek_cetek', 'on') else 'wył.' }} · Inwerter {{
+          'wł.' if is_state('switch.inwerter_gc', 'on') else 'wył.' }}
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Licznik Rodos
+            icon: mdi:transmission-tower
+          - type: gauge
+            entity: sensor.rodos_moc_a
+            name: Moc
+            unit: kW
+            min: 0
+            max: 4
+            needle: true
+            severity:
+              green: 0
+              yellow: 1.5
+              red: 3
+            grid_options:
+              columns: 12
+              rows: 3
+          - type: gauge
+            entity: sensor.rodos_napiecie_a
+            name: Napięcie
+            unit: V
+            min: 180
+            max: 260
+            needle: true
+            severity:
+              green: 220
+              yellow: 210
+              red: 180
+            grid_options:
+              columns: 6
+              rows: 3
+          - type: gauge
+            entity: sensor.rodos_prad_a
+            name: Prąd
+            unit: A
+            min: 0
+            max: 16
+            needle: true
+            severity:
+              green: 0
+              yellow: 8
+              red: 13
+            grid_options:
+              columns: 6
+              rows: 3
+          - type: tile
+            entity: sensor.rodos_energia
+            name: Zużyta energia
+            icon: mdi:counter
+            vertical: true
+            grid_options:
+              columns: 12
+              rows: 2
+      - type: grid
+        cards:
+          - type: heading
+            heading: Akumulator GEL 100 Ah
+            icon: mdi:car-battery
+          - type: markdown
+            visibility:
+              - condition: numeric_state
+                entity: sensor.monitor_akumulatora_dc_bus_voltage
+                below: 11.8
+            content: >-
+              ⚠️ **Niskie napięcie akumulatora:** {{
+              states('sensor.monitor_akumulatora_dc_bus_voltage') }} V. Ogranicz
+              odbiory lub włącz CTEK.
+          - type: gauge
+            entity: sensor.monitor_akumulatora_charge
+            name: SOC
+            min: 0
+            max: 100
+            needle: true
+            severity:
+              red: 0
+              yellow: 50
+              green: 70
+            grid_options:
+              columns: 6
+              rows: 3
+          - type: gauge
+            entity: sensor.monitor_akumulatora_dc_bus_voltage
+            name: Napięcie
+            unit: V
+            min: 11
+            max: 15
+            needle: true
+            severity:
+              red: 11
+              yellow: 12
+              green: 12.4
+            grid_options:
+              columns: 6
+              rows: 3
+          - type: gauge
+            entity: sensor.monitor_akumulatora_power
+            name: Moc
+            unit: W
+            min: -500
+            max: 500
+            needle: true
+            severity:
+              red: -500
+              yellow: -50
+              green: 0
+            grid_options:
+              columns: 6
+              rows: 3
+          - type: gauge
+            entity: sensor.monitor_akumulatora_dc_bus_current
+            name: Prąd
+            unit: A
+            min: -40
+            max: 40
+            needle: true
+            severity:
+              red: -40
+              yellow: -5
+              green: 0
+            grid_options:
+              columns: 6
+              rows: 3
+          - type: tile
+            entity: sensor.monitor_akumulatora_time_to_go
+            name: Pozostały czas
+            icon: mdi:timer-sand
+            vertical: true
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.monitor_akumulatora_time_since_last_full_charge
+            name: Od pełnego
+            icon: mdi:battery-clock
+            vertical: true
+            grid_options:
+              columns: 6
+              rows: 2
+      - type: grid
+        cards:
+          - type: heading
+            heading: Fotowoltaika
+            icon: mdi:solar-panel
+          - type: gauge
+            entity: sensor.smartsolar_charger_mppt_100_20_48v_id_288_pv_yield_power
+            name: Moc PV
+            unit: W
+            min: 0
+            max: 300
+            needle: true
+            severity:
+              red: 0
+              yellow: 30
+              green: 100
+            grid_options:
+              columns: 12
+              rows: 3
+          - type: tile
+            entity: sensor.smartsolar_charger_mppt_100_20_48v_id_288_yield_today
+            name: Uzysk dziś
+            icon: mdi:white-balance-sunny
+            vertical: true
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.smartsolar_charger_mppt_100_20_48v_id_288_dc_battery_bus_current
+            name: Prąd ładowania
+            icon: mdi:current-dc
+            vertical: true
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.smartsolar_charger_mppt_100_20_48v_id_288_pv_bus_voltage
+            name: Napięcie paneli
+            icon: mdi:solar-panel
+            vertical: true
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.smartsolar_charger_mppt_100_20_48v_id_288_state
+            name: Tryb
+            icon: mdi:battery-charging
+            vertical: true
+            grid_options:
+              columns: 6
+              rows: 2
+      - type: grid
+        cards:
+          - type: heading
+            heading: Przełączniki
+            icon: mdi:toggle-switch
+          - type: tile
+            entity: switch.cetek_cetek
+            name: CTEK
+            icon: mdi:power-plug-battery
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: switch.inwerter_gc
+            name: Inwerter GC
+            icon: mdi:power-plug
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.cetek_cetek_moc
+            name: CTEK moc
+            icon: mdi:battery-charging-high
+            vertical: true
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.cetek_cetek_energia
+            name: CTEK energia
+            icon: mdi:counter
+            vertical: true
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: heading
+            heading: System
+            heading_style: subtitle
+            icon: mdi:raspberry-pi
+          - type: tile
+            entity: sensor.raspberry_pi_id_29_temperature
+            name: Raspberry Pi
+            icon: mdi:thermometer
+            vertical: true
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.gx_device_installed_version
+            name: Venus OS
+            icon: mdi:update
+            vertical: true
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.smartsolar_charger_mppt_100_20_48v_id_288_error_code
+            name: Błąd MPPT
+            icon: mdi:alert-circle-outline
+            vertical: true
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.monitor_akumulatora_low_voltage
+            name: Alarm napięcia
+            icon: mdi:alarm-light-outline
+            vertical: true
+            grid_options:
+              columns: 6
+              rows: 2
+      - type: grid
+        column_span: 3
+        cards:
+          - type: history-graph
+            title: Licznik Rodos (24 h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.rodos_moc
+                name: Moc
+              - entity: sensor.rodos_napiecie
+                name: Napięcie
+              - entity: sensor.rodos_prad
+                name: Prąd
+            grid_options:
+              columns: 36
+              rows: 8
+      - type: grid
+        column_span: 3
+        cards:
+          - type: history-graph
+            title: Moc (24 h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.smartsolar_charger_mppt_100_20_48v_id_288_pv_yield_power
+                name: PV
+              - entity: sensor.monitor_akumulatora_power
+                name: Akumulator
+              - entity: sensor.cetek_cetek_moc
+                name: CTEK
+            grid_options:
+              columns: 36
+              rows: 8
+      - type: grid
+        column_span: 3
+        cards:
+          - type: history-graph
+            title: SOC i napięcie (24 h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.monitor_akumulatora_charge
+                name: SOC
+              - entity: sensor.monitor_akumulatora_dc_bus_voltage
+                name: Napięcie
+            grid_options:
+              columns: 36
+              rows: 8
+      - type: grid
+        column_span: 3
+        cards:
+          - type: statistics-graph
+            title: Uzysk dzienny (7 dni)
+            entities:
+              - entity: sensor.smartsolar_charger_mppt_100_20_48v_id_288_total_yield
+                name: Uzysk PV
+            stat_types:
+              - change
+            period: day
+            days_to_show: 7
+            chart_type: bar
+            grid_options:
+              columns: 36
+              rows: 8

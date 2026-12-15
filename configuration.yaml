@@ -1,0 +1,74 @@
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+homeassistant:
+input_number:
+  dom_energia_o_polnocy:
+    name: Dom energia o północy
+    min: 0
+    max: 1000000
+    step: 0.001
+    mode: box
+    unit_of_measurement: kWh
+  radio_sypialnia_indeks:
+    name: Radio sypialnia indeks
+    min: 0
+    max: 20
+    step: 1
+    mode: box
+
+template:
+  - sensor:
+      - name: Dom energia zuzycie dzis
+        unique_id: dom_energia_zuzycie_dzis
+        unit_of_measurement: kWh
+        state_class: measurement
+        state: >
+          {% set teraz = states('sensor.licznik_3_fazy_kws_306wf_t1_energia') | float(0) %}
+          {% set polnoc = states('input_number.dom_energia_o_polnocy') | float(0) %}
+          {% if polnoc < 1 %}
+            0
+          {% else %}
+            {{ [0, (teraz - polnoc) | round(3)] | max }}
+          {% endif %}
+      - name: Dom energia koszt fazy
+        unique_id: dom_energia_koszt_fazy
+        unit_of_measurement: PLN
+        device_class: monetary
+        state_class: total_increasing
+        state: "{{ (states('sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_a_cost') | float(0) + states('sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_b_cost') | float(0) + states('sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_c_cost') | float(0)) | round(4) }}"
+
+utility_meter:
+  dom_energia_koszt_dzis:
+    source: sensor.dom_energia_koszt_fazy
+    cycle: daily
+rest:
+  - resource: https://192.168.10.49:8006/api2/json/nodes/pve/status
+    method: GET
+    headers:
+      Authorization: !secret proxmox_token
+    verify_ssl: false
+    scan_interval: 60
+    sensor:
+      - name: Proxmox CPU
+        unique_id: proxmox_cpu_tctl
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        value_template: >
+          {% set sensors = value_json.data.PveMods_SensorInfo.enhanced_sensors if value_json.data else {} %}
+          {% set ns = namespace(t='') %}
+          {% for chip in sensors.values() %}
+            {% if chip.Tctl is defined %}
+              {% set ns.t = chip.Tctl.input.value | round(1) %}
+            {% endif %}
+          {% endfor %}
+          {{ ns.t }}

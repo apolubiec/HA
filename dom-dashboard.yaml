@@ -1,0 +1,1133 @@
+title: Dom
+views:
+  - title: Dom
+    path: dom
+    icon: mdi:home-lightning-bolt
+    type: sections
+    max_columns: 3
+    header:
+      card:
+        type: markdown
+        text_only: true
+        content: >-
+          {% set dzis_kwh = states('sensor.dom_energia_zuzycie_dzis') %} {% set
+          dzis_zl = states('sensor.dom_energia_koszt_dzis') %} {% set ca =
+          states('sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_a_cost') |
+          float(0) %} {% set cb =
+          states('sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_b_cost') |
+          float(0) %} {% set cc =
+          states('sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_c_cost') |
+          float(0) %} ## 📊 {% if dzis_kwh | is_number %}{{ dzis_kwh | float |
+          round(2) }}{% else %}—{% endif %} kWh dziś · 💰 {% if dzis_zl |
+          is_number %}{{ dzis_zl | float | round(2) }}{% else %}{{ (ca + cb +
+          cc) | round(2) }} (skumul. fazy){% endif %} zł · 🔋 EcoFlow {{
+          states('sensor.ecoflow_delta_3_plus_battery_level') | int(0) }}% · 🔋
+          Wattcycle {{ states('sensor.sypialnia_wattcycle_bateria') | int(0) }}%
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Sieć (3 fazy)
+            icon: mdi:transmission-tower
+          - type: markdown
+            content: >-
+              {% if
+              is_state('sensor.wylaczenia_pge_dystrybucja_mazowieckie_wolominski_zabki_ul_mikolaja_kopernika',
+              'on') %} ⚡ **PGE: planowane wyłączenie**
+
+              Od: {{
+              state_attr('sensor.wylaczenia_pge_dystrybucja_mazowieckie_wolominski_zabki_ul_mikolaja_kopernika',
+              'start_date') }}
+
+              Do: {{
+              state_attr('sensor.wylaczenia_pge_dystrybucja_mazowieckie_wolominski_zabki_ul_mikolaja_kopernika',
+              'end_date') }}
+
+              {{
+              state_attr('sensor.wylaczenia_pge_dystrybucja_mazowieckie_wolominski_zabki_ul_mikolaja_kopernika',
+              'details') }} {% else %} PGE: brak planowanego wyłączenia {% endif
+              %}
+          - type: markdown
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: numeric_state
+                    entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_a
+                    below: 200
+                  - condition: numeric_state
+                    entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_b
+                    below: 200
+                  - condition: numeric_state
+                    entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_c
+                    below: 200
+                  - condition: state
+                    entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_a
+                    state: unavailable
+                  - condition: state
+                    entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_b
+                    state: unavailable
+                  - condition: state
+                    entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_c
+                    state: unavailable
+            content: >-
+              ⚠️ **Niskie napięcie lub zanik fazy:** A {{
+              states('sensor.licznik_3_fazy_kws_306wf_t1_napiecie_a') }} V · B
+              {{ states('sensor.licznik_3_fazy_kws_306wf_t1_napiecie_b') }} V ·
+              C {{ states('sensor.licznik_3_fazy_kws_306wf_t1_napiecie_c') }} V
+              — sprawdź zabezpieczenia; komputer pracuje z EcoFlow.
+          - type: markdown
+            visibility:
+              - condition: state
+                entity: binary_sensor.licznik_3_fazy_kws_306wf_t1_problem
+                state: 'on'
+            content: >-
+              ⚠️ **Licznik zgłasza problem** — sprawdź alarmy licznika KWS-306WF
+              w aplikacji Tuya.
+          - type: gauge
+            entity: sensor.licznik_moc_laczna_suma_faz
+            name: Moc łączna
+            unit: kW
+            min: 0
+            max: 11
+            needle: true
+            severity:
+              green: 0
+              yellow: 4
+              red: 7.5
+            grid_options:
+              columns: 12
+              rows: 3
+          - type: gauge
+            entity: sensor.licznik_3_fazy_kws_306wf_t1_moc_a
+            name: Moc A
+            unit: kW
+            min: 0
+            max: 4
+            needle: true
+            severity:
+              green: 0
+              yellow: 1.5
+              red: 3
+            grid_options:
+              columns: 4
+              rows: 3
+          - type: gauge
+            entity: sensor.licznik_3_fazy_kws_306wf_t1_moc_b
+            name: Moc B
+            unit: kW
+            min: 0
+            max: 4
+            needle: true
+            severity:
+              green: 0
+              yellow: 1.5
+              red: 3
+            grid_options:
+              columns: 4
+              rows: 3
+          - type: gauge
+            entity: sensor.licznik_3_fazy_kws_306wf_t1_moc_c
+            name: Moc C
+            unit: kW
+            min: 0
+            max: 4
+            needle: true
+            severity:
+              green: 0
+              yellow: 1.5
+              red: 3
+            grid_options:
+              columns: 4
+              rows: 3
+          - type: gauge
+            entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_a
+            name: Napięcie A
+            unit: V
+            min: 180
+            max: 260
+            needle: true
+            severity:
+              red: 180
+              yellow: 210
+              green: 220
+            grid_options:
+              columns: 4
+              rows: 3
+          - type: gauge
+            entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_b
+            name: Napięcie B
+            unit: V
+            min: 180
+            max: 260
+            needle: true
+            severity:
+              red: 180
+              yellow: 210
+              green: 220
+            grid_options:
+              columns: 4
+              rows: 3
+          - type: gauge
+            entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_c
+            name: Napięcie C
+            unit: V
+            min: 180
+            max: 260
+            needle: true
+            severity:
+              red: 180
+              yellow: 210
+              green: 220
+            grid_options:
+              columns: 4
+              rows: 3
+          - type: gauge
+            entity: sensor.licznik_3_fazy_kws_306wf_t1_prad_a
+            name: Prąd A
+            unit: A
+            min: 0
+            max: 16
+            needle: true
+            severity:
+              green: 0
+              yellow: 8
+              red: 13
+            grid_options:
+              columns: 4
+              rows: 3
+          - type: gauge
+            entity: sensor.licznik_3_fazy_kws_306wf_t1_prad_b
+            name: Prąd B
+            unit: A
+            min: 0
+            max: 16
+            needle: true
+            severity:
+              green: 0
+              yellow: 8
+              red: 13
+            grid_options:
+              columns: 4
+              rows: 3
+          - type: gauge
+            entity: sensor.licznik_3_fazy_kws_306wf_t1_prad_c
+            name: Prąd C
+            unit: A
+            min: 0
+            max: 16
+            needle: true
+            severity:
+              green: 0
+              yellow: 8
+              red: 13
+            grid_options:
+              columns: 4
+              rows: 3
+          - type: tile
+            entity: sensor.licznik_3_fazy_kws_306wf_t1_energia
+            name: Energia
+            icon: mdi:counter
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: sensor.licznik_3_fazy_kws_306wf_t1_czestotliwosc
+            name: Częstotliwość
+            icon: mdi:sine-wave
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: sensor.licznik_3_fazy_kws_306wf_t1_temperatura
+            name: Temp. licznika
+            icon: mdi:thermometer
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: markdown
+            content: >-
+              {% set cena = states('sensor.cena_pradu_g12') %} {% set a =
+              states('sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_a_cost')
+              | float(0) %} {% set b =
+              states('sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_b_cost')
+              | float(0) %} {% set c =
+              states('sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_c_cost')
+              | float(0) %} {% if cena | is_number %}{% if cena | float |
+              round(3) <= 0.611 %}🌙 **Noc · {{ cena | float | round(3) }}
+              zł/kWh** — dobry moment na pranie, zmywanie i ładowanie.{% else
+              %}☀️ **Dzień · {{ cena | float | round(3) }} zł/kWh** — przesuń
+              duże odbiory na noc.{% endif %}{% else %}❔ **Brak ceny G12**{%
+              endif %}
+
+              **Koszt energii:** {{ (a + b + c) | round(2) }} zł (A {{ a |
+              round(2) }} · B {{ b | round(2) }} · C {{ c | round(2) }})
+
+              <small>Noc: zima (X–III) 13–15 i 22–6 · lato (IV–IX) 15–17 i 22–6.
+              Bez opłat stałych (~48,22 zł/mies.).</small>
+      - type: grid
+        cards:
+          - type: heading
+            heading: EcoFlow Delta 3 Plus
+            icon: mdi:battery-charging-wireless
+          - type: markdown
+            visibility:
+              - condition: numeric_state
+                entity: sensor.ecoflow_delta_3_plus_battery_level
+                below: 30
+            content: >-
+              ⚠️ **Niski poziom baterii EcoFlow:** {{
+              states('sensor.ecoflow_delta_3_plus_battery_level') }}% — zapisz
+              pracę na komputerze lub podłącz ładowanie.
+          - type: markdown
+            visibility:
+              - condition: state
+                entity: sensor.ecoflow_delta_3_plus_status
+                state_not: online
+            content: ⚠️ **EcoFlow offline** — dane z chmury EcoFlow są nieaktualne.
+          - type: gauge
+            entity: sensor.ecoflow_delta_3_plus_battery_level
+            name: Bateria
+            min: 0
+            max: 100
+            needle: true
+            severity:
+              red: 0
+              yellow: 30
+              green: 60
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: gauge
+            entity: sensor.ecoflow_moc_pv_wyliczona
+            name: PV
+            unit: W
+            min: 0
+            max: 500
+            needle: true
+            severity:
+              red: 0
+              yellow: 30
+              green: 100
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: gauge
+            entity: sensor.ecoflow_delta_3_plus_total_in_power
+            name: Wejście
+            unit: W
+            min: 0
+            max: 2000
+            needle: true
+            severity:
+              red: 0
+              yellow: 100
+              green: 500
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: gauge
+            entity: sensor.ecoflow_delta_3_plus_ac_out_power
+            name: Wyjście AC
+            unit: W
+            min: 0
+            max: 2400
+            needle: true
+            severity:
+              green: 0
+              yellow: 1500
+              red: 1800
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: gauge
+            entity: sensor.ecoflow_moc_dc_wyjscie_wyliczona
+            name: Wyjście DC
+            unit: W
+            min: 0
+            max: 300
+            needle: true
+            severity:
+              green: 0
+              yellow: 150
+              red: 250
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: gauge
+            entity: sensor.ecoflow_delta_3_plus_total_out_power
+            name: Wyjście łącznie
+            unit: W
+            min: 0
+            max: 2400
+            needle: true
+            severity:
+              green: 0
+              yellow: 1500
+              red: 1800
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: markdown
+            content: >-
+              {% set wej = states('sensor.ecoflow_delta_3_plus_total_in_power')
+              | float(0) %} {% set wyj =
+              states('sensor.ecoflow_delta_3_plus_total_out_power') | float(0)
+              %} {% set b = (wej - wyj) | round(0) %} **Bilans:** wejście {{ wej
+              | round(0) }} W − wyjście {{ wyj | round(0) }} W = **{{ '%+d' |
+              format(b | int) }} W** {% if b > 5 %}🔋 ładowanie{% elif b < -5
+              %}🪫 rozładowanie{% else %}⚖️ równowaga{% endif %}
+          - type: tile
+            entity: sensor.ecoflow_delta_3_plus_ac_in_power
+            name: AC wejście
+            icon: mdi:power-plug
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: sensor.ecoflow_delta_3_plus_battery_charging_state
+            name: Stan
+            icon: mdi:battery-sync
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: sensor.ecoflow_delta_3_plus_discharge_remaining_time
+            name: Do rozład.
+            icon: mdi:timer-sand
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: sensor.ecoflow_delta_3_plus_battery_temperature
+            name: Temp.
+            icon: mdi:thermometer
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: sensor.ecoflow_delta_3_plus_cycles
+            name: Cykle
+            icon: mdi:battery-heart-variant
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: sensor.ecoflow_energia_pv_wyliczona
+            name: Energia PV
+            icon: mdi:solar-power
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: heading
+            heading: Wattcycle 48 V 100 Ah
+            heading_style: subtitle
+            icon: mdi:home-battery
+          - type: markdown
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: numeric_state
+                    entity: sensor.sypialnia_wattcycle_delta_cell_voltage
+                    above: 0.05
+                  - condition: state
+                    entity: binary_sensor.sypialnia_wattcycle_problem
+                    state: 'on'
+            content: >-
+              ⚠️ **Wattcycle wymaga uwagi:** różnica napięć ogniw {{
+              (states('sensor.sypialnia_wattcycle_delta_cell_voltage') |
+              float(0) * 1000) | round(0) | int }} mV (próg 50 mV){% if
+              is_state('binary_sensor.sypialnia_wattcycle_problem', 'on') %},
+              BMS zgłasza problem{% endif %} — sprawdź baterię i balansowanie
+              ogniw.
+          - type: gauge
+            entity: sensor.sypialnia_wattcycle_bateria
+            name: Bateria
+            min: 0
+            max: 100
+            needle: true
+            severity:
+              red: 0
+              yellow: 30
+              green: 60
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: gauge
+            entity: sensor.sypialnia_wattcycle_moc
+            name: Moc (− rozład.)
+            unit: W
+            min: -2500
+            max: 2500
+            needle: true
+            severity:
+              red: -2500
+              yellow: -1000
+              green: 0
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: gauge
+            entity: sensor.sypialnia_wattcycle_napiecie
+            name: Napięcie
+            unit: V
+            min: 40
+            max: 58.4
+            needle: true
+            severity:
+              red: 40
+              yellow: 48
+              green: 51
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: sensor.sypialnia_wattcycle_temperatura
+            name: Temp.
+            icon: mdi:thermometer
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: sensor.sypialnia_wattcycle_delta_cell_voltage
+            name: Delta ogniw
+            icon: mdi:battery-unknown
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: sensor.sypialnia_wattcycle_runtime
+            name: Czas pracy
+            icon: mdi:timer-sand
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: markdown
+            content: >-
+              {%- set eco =
+              states('sensor.ecoflow_delta_3_plus_main_battery_level') -%}
+
+              {%- set wc =
+              states('sensor.sypialnia_wattcycle_energia_zmagazynowana') -%}
+
+              {%- set eco_wh = 1024 * (eco | float(0)) / 100 -%}
+
+              {%- set wc_wh = wc | float(0) -%}
+
+              {%- set suma = eco_wh + wc_wh -%}
+
+              {%- set soc = suma / (1024 + 5120) * 100 -%}
+
+              {%- set wyj =
+              states('sensor.ecoflow_delta_3_plus_total_out_power') | float(0)
+              -%}
+
+              **System łącznie:** {{ '%.2f' | format(suma / 1000) }} kWh · **{{
+              soc | round(0) | int }}%** z 6,14 kWh
+
+              EcoFlow {{ '%.2f' | format(eco_wh / 1000) }} kWh + Wattcycle {{
+              '%.2f' | format(wc_wh / 1000) }} kWh
+
+              {% if wyj > 5 -%}
+
+              {%- set m = (suma / wyj * 60) | round(0) | int -%}
+
+              ⏱️ **Czas pracy:** ok. {{ m // 60 }} h {{ m % 60 }} min przy {{
+              wyj | round(0) | int }} W
+
+              {%- else -%}
+
+              ⏱️ **Czas pracy:** brak obciążenia
+
+              {%- endif %}
+
+              {%- if not eco | is_number or not wc | is_number %}
+
+              ⚠️ Brak danych z {{ 'EcoFlow' if not eco | is_number else
+              'Wattcycle' }} — suma niepełna.
+
+              {%- endif %}
+          - type: heading
+            heading: Ustawienia
+            heading_style: subtitle
+            icon: mdi:tune-variant
+          - type: tile
+            entity: select.ecoflow_delta_3_plus_energy_strategy
+            name: Strategia energii
+            icon: mdi:strategy
+            features:
+              - type: select-options
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: switch.ecoflow_delta_3_plus_x_boost_enabled
+            name: X-Boost
+            icon: mdi:rocket-launch-outline
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: switch.ecoflow_delta_3_plus_usb_enabled
+            name: USB
+            icon: mdi:usb-port
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: switch.ecoflow_delta_3_plus_dc_12v_enabled
+            name: DC 12 V
+            icon: mdi:car-battery
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+      - type: grid
+        cards:
+          - type: heading
+            heading: Przełączniki
+            icon: mdi:toggle-switch
+          - type: tile
+            entity: event.salon_bilresa_2_przycisk_1
+            name: BILRESA 2 p1
+            icon: mdi:gesture-tap-button
+            vertical: true
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: event.salon_bilresa_2_przycisk_2
+            name: BILRESA 2 p2
+            icon: mdi:gesture-tap-button
+            vertical: true
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            grid_options:
+              columns: 3
+              rows: 2
+            entity: event.sypialnia_bilresa_1_przycisk_1
+            name: BILRESA 1 p1
+            icon: mdi:gesture-tap-button
+            vertical: true
+            features_position: bottom
+          - type: tile
+            grid_options:
+              columns: 3
+              rows: 2
+            entity: event.sypialnia_bilresa_1_przycisk_2
+            name: BILRESA 1 p2
+            icon: mdi:gesture-tap-button
+            vertical: true
+            features_position: bottom
+          - type: tile
+            grid_options:
+              columns: 3
+              rows: 2
+            entity: switch.kuchnia_grillplats_1
+            name: Grill
+            icon: mdi:power-socket-eu
+            vertical: true
+            tap_action:
+              action: toggle
+            features_position: bottom
+          - type: tile
+            entity: switch.kuchnia_swiatlo_kuchnia_2
+            name: Stół
+            icon: mdi:ceiling-light
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: switch.salon_wlacznik_salon
+            name: Salon
+            icon: mdi:ceiling-light
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: switch.salon_wlacznik_salon_2
+            name: Tv
+            icon: mdi:television
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: switch.salon_wlacznik_salon_3
+            name: Sofa
+            icon: mdi:sofa
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: switch.pokoj_macka_swiatlo_maciej
+            name: Maciej
+            icon: mdi:lightbulb
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: switch.pokoj_milosza_swiatlo_milosz
+            name: Miłosz
+            icon: mdi:lightbulb
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: switch.pokoj_milosza_swiatlo_milosz_1
+            name: Miłosz 1
+            icon: mdi:lightbulb
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: switch.pokoj_milosza_swiatlo_milosz_2
+            name: Miłosz 2
+            icon: mdi:lightbulb
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            grid_options:
+              columns: 3
+              rows: 2
+            entity: switch.podgrzewacz
+            icon: mdi:radiator
+            vertical: true
+            tap_action:
+              action: toggle
+            features_position: bottom
+          - type: tile
+            entity: switch.sonoff_s60zbtpf
+            name: Sonoff 1
+            icon: mdi:power-socket-eu
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            grid_options:
+              columns: 3
+              rows: 2
+            entity: switch.wlacznik_biurko
+            icon: mdi:desk-lamp
+            vertical: true
+            tap_action:
+              action: toggle
+            features_position: bottom
+          - type: tile
+            entity: light.sypialnia_lampka_andrzeja
+            name: Lampka Andrzeja
+            icon: mdi:lamp
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: light.sypialnia_lampka_eli
+            name: Lampka Eli
+            icon: mdi:lamp
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: light.kuchnia_piekarnik_swiatlo
+            name: Piekarnik
+            icon: mdi:lightbulb-outline
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+      - type: grid
+        cards:
+          - type: heading
+            heading: Czujniki
+            icon: mdi:motion-sensor
+          - type: tile
+            entity: binary_sensor.sypialnia_czujnik_otwarcia_sensor_state_any
+            name: Drzwi balkon
+            icon: mdi:door
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: binary_sensor.korytarz_czujnik_korytarz_sensor_state_any
+            name: Ruch korytarz
+            icon: mdi:motion-sensor
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: sensor.korytarz_czujnik_korytarz_air_temperature
+            name: Temp. korytarz
+            icon: mdi:thermometer
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: sensor.korytarz_czujnik_korytarz_humidity
+            name: Wilgotność
+            icon: mdi:water-percent
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: sensor.korytarz_czujnik_korytarz_illuminance
+            name: Jasność
+            icon: mdi:brightness-5
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: sensor.home_assistant_connect_zwa_2_status
+            name: Centrala
+            icon: mdi:z-wave
+            vertical: true
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: binary_sensor.toaleta_pralka_czujnik_zalania
+            name: Zalanie pralka
+            icon: mdi:water-alert
+            vertical: true
+            grid_options:
+              columns: 6
+              rows: 2
+      - type: grid
+        cards:
+          - type: heading
+            heading: Nowe
+            icon: mdi:plus-box
+          - type: tile
+            entity: sensor.proxmox_cpu
+            name: Proxmox CPU
+            icon: mdi:cpu-64-bit
+            vertical: true
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: binary_sensor.slzb_mr3u_ethernet
+            name: SLZB Ethernet
+            icon: mdi:ethernet
+            vertical: true
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: binary_sensor.slzb_mr3u_internet
+            name: SLZB internet
+            icon: mdi:web
+            vertical: true
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: sensor.slzb_mr3u_core_chip_temp
+            name: SLZB temp.
+            icon: mdi:thermometer
+            vertical: true
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: fan.klarta_forste_4_oczyszczacz_powietrza
+            name: Klarta
+            icon: mdi:air-purifier
+            vertical: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: sensor.klarta_forste_4_pm2_5_2
+            name: PM2.5
+            icon: mdi:blur
+            vertical: true
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: sensor.klarta_forste_4_temperatura_2
+            name: Klarta temp.
+            icon: mdi:thermometer
+            vertical: true
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: sensor.kuchnia_grillplats_1_moc
+            name: Grill moc
+            icon: mdi:flash
+            vertical: true
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: sensor.sonoff_s60zbtpf_moc
+            name: Sonoff 1 moc
+            icon: mdi:flash
+            vertical: true
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: sensor.sonoff_s60zbtpf_moc_2
+            name: Sonoff 2 moc
+            icon: mdi:flash
+            vertical: true
+            grid_options:
+              columns: 3
+              rows: 2
+      - type: grid
+        column_span: 3
+        cards:
+          - type: heading
+            heading: Baterie
+            icon: mdi:battery
+          - type: tile
+            entity: sensor.ecoflow_delta_3_plus_battery_level
+            name: EcoFlow
+            icon: mdi:battery
+            vertical: true
+            grid_options:
+              columns: 2
+              rows: 2
+          - type: tile
+            entity: sensor.sypialnia_wattcycle_bateria
+            name: Wattcycle
+            icon: mdi:battery
+            vertical: true
+            grid_options:
+              columns: 2
+              rows: 2
+          - type: tile
+            entity: sensor.sypialnia_czujnik_otwarcia_battery_level
+            name: Czujnik otwarcia
+            icon: mdi:battery
+            vertical: true
+            grid_options:
+              columns: 2
+              rows: 2
+          - type: tile
+            entity: sensor.korytarz_czujnik_korytarz_battery_level
+            name: Korytarz
+            icon: mdi:battery
+            vertical: true
+            grid_options:
+              columns: 2
+              rows: 2
+          - type: tile
+            entity: sensor.kuchnia_wlacznik_kuchnia_bateria
+            name: Włącznik kuchnia
+            icon: mdi:battery
+            vertical: true
+            grid_options:
+              columns: 2
+              rows: 2
+          - type: tile
+            entity: sensor.sypialnia_wlacznik_sypialnia_bateria
+            name: Włącznik sypialnia
+            icon: mdi:battery
+            vertical: true
+            grid_options:
+              columns: 2
+              rows: 2
+          - type: tile
+            entity: sensor.xiaomi_lywsd03mmc_bateria
+            name: Mi czujnik
+            icon: mdi:battery
+            vertical: true
+            grid_options:
+              columns: 2
+              rows: 2
+          - type: tile
+            entity: sensor.salon_balkon_bateria
+            name: Balkon
+            icon: mdi:battery
+            vertical: true
+            grid_options:
+              columns: 2
+              rows: 2
+          - type: tile
+            grid_options:
+              columns: 3
+              rows: 2
+            entity: sensor.salon_bilresa_2_bateria
+            name: Bilresa 2
+            icon: mdi:battery
+            vertical: true
+            features_position: bottom
+          - type: tile
+            grid_options:
+              columns: 3
+              rows: 2
+            entity: sensor.sypialnia_bilresa_1_bateria
+            name: Bilresa 1
+            icon: mdi:battery
+            vertical: true
+            features_position: bottom
+      - type: grid
+        column_span: 3
+        cards:
+          - type: history-graph
+            title: Moc sieci (24 h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.licznik_moc_laczna_suma_faz
+                name: Łącznie
+              - entity: sensor.licznik_3_fazy_kws_306wf_t1_moc_a
+                name: A
+              - entity: sensor.licznik_3_fazy_kws_306wf_t1_moc_b
+                name: B
+              - entity: sensor.licznik_3_fazy_kws_306wf_t1_moc_c
+                name: C
+            grid_options:
+              columns: 36
+              rows: 8
+      - type: grid
+        column_span: 3
+        cards:
+          - type: history-graph
+            title: Napięcia faz (24 h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_a
+                name: A
+              - entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_b
+                name: B
+              - entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_c
+                name: C
+            grid_options:
+              columns: 36
+              rows: 8
+      - type: grid
+        column_span: 3
+        cards:
+          - type: history-graph
+            title: EcoFlow (24 h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.ecoflow_delta_3_plus_battery_level
+                name: Bateria
+              - entity: sensor.ecoflow_moc_pv_wyliczona
+                name: PV
+              - entity: sensor.ecoflow_delta_3_plus_ac_out_power
+                name: AC wyjście
+            grid_options:
+              columns: 36
+              rows: 8
+      - type: grid
+        column_span: 3
+        cards:
+          - type: statistics-graph
+            title: Energia dzienna (7 dni)
+            entities:
+              - entity: sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_a
+                name: A
+              - entity: sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_b
+                name: B
+              - entity: sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_c
+                name: C
+              - entity: sensor.ecoflow_energia_pv_wyliczona
+                name: EcoFlow PV
+            stat_types:
+              - change
+            period: day
+            days_to_show: 7
+            chart_type: bar
+            grid_options:
+              columns: 36
+              rows: 8
+      - type: grid
+        column_span: 3
+        cards:
+          - type: statistics-graph
+            title: Koszt dzienny (7 dni)
+            entities:
+              - entity: sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_a_cost
+                name: A
+              - entity: sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_b_cost
+                name: B
+              - entity: sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_c_cost
+                name: C
+            stat_types:
+              - change
+            period: day
+            days_to_show: 7
+            chart_type: bar
+            grid_options:
+              columns: 36
+              rows: 8
+  - title: Odjazdy
+    path: odjazdy
+    icon: mdi:bus
+    type: sections
+    max_columns: 1
+    sections:
+      - type: grid
+        cards:
+          - type: custom:polish-transport-card
+            entities:
+              - sensor.zabki_maczka_odjazdy
+            display_preset: standard
+            view_mode: grouped

@@ -1,0 +1,300 @@
+- id: dom_energia_polnoc
+  alias: Zapamiętaj energię o północy
+  description: Zapis stanu licznika 3 faz na początek doby
+  triggers:
+  - trigger: time
+    at: 00:00:00
+  conditions: []
+  actions:
+  - action: input_number.set_value
+    target:
+      entity_id: input_number.dom_energia_o_polnocy
+    data:
+      value: '{{ states(''sensor.licznik_3_fazy_kws_306wf_t1_energia'') | float(0)
+        }}'
+  mode: single
+- id: '1793317367658'
+  alias: Kuchnia stół
+  description: ''
+  triggers:
+  - device_id: fd12247c08fd1b2b9cfeb90e4716e663
+    domain: zha
+    type: remote_button_short_press
+    subtype: right
+    trigger: device
+  conditions: []
+  actions:
+  - type: toggle
+    device_id: af0d7e95ccbbb6b11fed3e629050e66e
+    entity_id: 17adb2f1d83e075ade66a3ab689df458
+    domain: switch
+  mode: single
+- id: '1793317884348'
+  alias: Kuchnia blaty
+  description: ''
+  triggers:
+  - device_id: fd12247c08fd1b2b9cfeb90e4716e663
+    domain: zha
+    type: remote_button_short_press
+    subtype: left
+    trigger: device
+  conditions: []
+  actions:
+  - type: toggle
+    device_id: af0d7e95ccbbb6b11fed3e629050e66e
+    entity_id: 2d3917a0e80bd96754a0609a7b30d236
+    domain: switch
+  mode: single
+- id: '1793318416220'
+  alias: Salon sofa
+  description: ''
+  triggers:
+  - device_id: fd12247c08fd1b2b9cfeb90e4716e663
+    domain: zha
+    type: remote_button_short_press
+    subtype: turn_on
+    trigger: device
+  conditions: []
+  actions:
+  - type: toggle
+    device_id: de24ebf11cc3cfba8b7704803bfce4b5
+    entity_id: c82f4956d1e3dd37db081c22ebf7b230
+    domain: switch
+  mode: single
+- id: '1793318465156'
+  alias: Salon tv
+  description: ''
+  triggers:
+  - device_id: fd12247c08fd1b2b9cfeb90e4716e663
+    domain: zha
+    type: remote_button_short_press
+    subtype: turn_off
+    trigger: device
+  conditions: []
+  actions:
+  - type: toggle
+    device_id: de24ebf11cc3cfba8b7704803bfce4b5
+    entity_id: b59ffaaa946813b0c0ee1f73289e051e
+    domain: switch
+  mode: single
+- id: '1793319128175'
+  alias: Włącz kuchnia i salon
+  description: ''
+  triggers:
+  - device_id: fd12247c08fd1b2b9cfeb90e4716e663
+    domain: zha
+    type: remote_button_long_press
+    subtype: dim_up
+    trigger: device
+  - trigger: event.received
+    target:
+      entity_id: event.bilresa_dual_button_10_przycisk_1
+    options:
+      event_type:
+      - multi_press_1
+  conditions: []
+  actions:
+  - type: turn_on
+    device_id: de24ebf11cc3cfba8b7704803bfce4b5
+    entity_id: a04af783ad88047468978d0b9c695499
+    domain: switch
+  - type: turn_on
+    device_id: af0d7e95ccbbb6b11fed3e629050e66e
+    entity_id: 2d3917a0e80bd96754a0609a7b30d236
+    domain: switch
+  - type: turn_on
+    device_id: af0d7e95ccbbb6b11fed3e629050e66e
+    entity_id: 17adb2f1d83e075ade66a3ab689df458
+    domain: switch
+  mode: single
+- id: '1793319231509'
+  alias: Wyłącz kuchnia i salon
+  description: ''
+  triggers:
+  - device_id: fd12247c08fd1b2b9cfeb90e4716e663
+    domain: zha
+    type: remote_button_long_press
+    subtype: dim_down
+    trigger: device
+  - trigger: event.received
+    target:
+      entity_id: event.bilresa_dual_button_10_przycisk_2
+    options:
+      event_type:
+      - multi_press_1
+  conditions: []
+  actions:
+  - type: turn_off
+    device_id: de24ebf11cc3cfba8b7704803bfce4b5
+    entity_id: a04af783ad88047468978d0b9c695499
+    domain: switch
+  - type: turn_off
+    device_id: af0d7e95ccbbb6b11fed3e629050e66e
+    entity_id: 2d3917a0e80bd96754a0609a7b30d236
+    domain: switch
+  - type: turn_off
+    device_id: af0d7e95ccbbb6b11fed3e629050e66e
+    entity_id: 17adb2f1d83e075ade66a3ab689df458
+    domain: switch
+  mode: single
+- id: '1793350983927'
+  alias: Sypialnia wyłącz kuchnia i salon
+  description: ''
+  triggers:
+  - device_id: 02fdd26c4812e858bdba0b34d7888518
+    domain: zha
+    type: remote_button_long_press
+    subtype: dim_down
+    trigger: device
+  conditions: []
+  actions:
+  - type: turn_off
+    device_id: de24ebf11cc3cfba8b7704803bfce4b5
+    entity_id: a04af783ad88047468978d0b9c695499
+    domain: switch
+  - type: turn_off
+    device_id: af0d7e95ccbbb6b11fed3e629050e66e
+    entity_id: 2d3917a0e80bd96754a0609a7b30d236
+    domain: switch
+  - type: turn_off
+    device_id: af0d7e95ccbbb6b11fed3e629050e66e
+    entity_id: 17adb2f1d83e075ade66a3ab689df458
+    domain: switch
+  mode: single
+- id: '1793351104101'
+  alias: Sypialnia włącz kuchnia i salon
+  description: ''
+  triggers:
+  - device_id: 02fdd26c4812e858bdba0b34d7888518
+    domain: zha
+    type: remote_button_long_press
+    subtype: dim_up
+    trigger: device
+  conditions: []
+  actions:
+  - type: turn_on
+    device_id: de24ebf11cc3cfba8b7704803bfce4b5
+    entity_id: a04af783ad88047468978d0b9c695499
+    domain: switch
+  - type: turn_on
+    device_id: af0d7e95ccbbb6b11fed3e629050e66e
+    entity_id: 2d3917a0e80bd96754a0609a7b30d236
+    domain: switch
+  - type: turn_on
+    device_id: af0d7e95ccbbb6b11fed3e629050e66e
+    entity_id: 17adb2f1d83e075ade66a3ab689df458
+    domain: switch
+  mode: single
+- id: '1793647357516'
+  alias: Radio ciszej
+  description: Lewo ścisza radio, gdy gra. Gdy radio jest wyłączone, przełącza lampki
+    nocne
+  triggers:
+  - device_id: 02fdd26c4812e858bdba0b34d7888518
+    domain: zha
+    type: remote_button_short_press
+    subtype: left
+    trigger: device
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: state
+        entity_id: media_player.sypialnia
+        state:
+        - 'on'
+        - playing
+      sequence:
+      - action: media_player.volume_down
+        target:
+          entity_id: media_player.sypialnia
+    default:
+    - action: light.toggle
+      metadata: {}
+      target:
+        device_id: 9f688d446d8aaade1dbc5f02b16d76e2
+      data: {}
+  mode: queued
+- id: '1793647450938'
+  alias: Radio głośniej
+  description: Prawo podgłaśnia radio, gdy gra. Gdy radio jest wyłączone, przełącza
+    lampkę Andrzeja
+  triggers:
+  - device_id: 02fdd26c4812e858bdba0b34d7888518
+    domain: zha
+    type: remote_button_short_press
+    subtype: right
+    trigger: device
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: state
+        entity_id: media_player.sypialnia
+        state:
+        - 'on'
+        - playing
+      sequence:
+      - action: media_player.volume_up
+        target:
+          entity_id: media_player.sypialnia
+    default:
+    - action: light.toggle
+      metadata: {}
+      target:
+        device_id: aa4b3ac49d49aaf00009948c3e967f82
+      data: {}
+  mode: queued
+- id: '1793960018000'
+  alias: Radio
+  description: Przycisk włącza radio w sypialni
+  triggers:
+  - device_id: 02fdd26c4812e858bdba0b34d7888518
+    domain: zha
+    type: remote_button_short_press
+    subtype: turn_on
+    trigger: device
+  conditions: []
+  actions:
+  - action: media_player.turn_on
+    target:
+      entity_id: media_player.sypialnia
+  mode: single
+- id: '1793960273688'
+  alias: Radio off
+  description: ''
+  triggers:
+  - device_id: 02fdd26c4812e858bdba0b34d7888518
+    domain: zha
+    type: remote_button_short_press
+    subtype: turn_off
+    trigger: device
+  conditions: []
+  actions:
+  - action: media_player.turn_off
+    metadata: {}
+    target:
+      device_id: eb54aa9363fbcb0622bf4cc3c38fb717
+    data: {}
+  mode: single
+- id: '1795172476519'
+  alias: Balkony zapalają lampkę nocną
+  description: Otwarcie balkonu w salonie albo sypialni włącza lampkę nocną Andrzeja
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.salon_balkon
+    to: 'on'
+  - trigger: state
+    entity_id: binary_sensor.sypialnia_czujnik_otwarcia_sensor_state_any
+    to: 'on'
+  conditions: []
+  actions:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.sonoff_s60zbtpf_2
+  - delay:
+      seconds: 15
+  - action: switch.turn_off
+    target:
+      entity_id: switch.sonoff_s60zbtpf_2
+  mode: restart
