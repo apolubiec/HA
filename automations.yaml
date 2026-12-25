@@ -298,3 +298,21 @@
     target:
       entity_id: switch.sonoff_s60zbtpf_2
   mode: restart
+- id: '1797976726457'
+  alias: Choinka
+  description: ''
+  triggers:
+  - trigger: event.received
+    target:
+      device_id: 09dd7f89f1ea4429725ae3ebb138c48f
+    options:
+      event_type:
+      - multi_press_1
+  conditions: []
+  actions:
+  - action: switch.toggle
+    metadata: {}
+    target:
+      entity_id: switch.drukarka
+    data: {}
+  mode: single
