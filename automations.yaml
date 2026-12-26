@@ -217,12 +217,12 @@
   actions:
   - action: switch.turn_on
     target:
-      entity_id: switch.sonoff_s60zbtpf_2
+      entity_id: switch.lampka_nocna_andrzeja
   - delay:
       seconds: 15
   - action: switch.turn_off
     target:
-      entity_id: switch.sonoff_s60zbtpf_2
+      entity_id: switch.lampka_nocna_andrzeja
   mode: restart
 - id: '1797976726457'
   alias: Choinka
@@ -238,5 +238,184 @@
   actions:
   - action: switch.toggle
     target:
-      entity_id: switch.drukarka
+      entity_id: switch.lampki_choinka
+  mode: single
+- id: '1798273536679'
+  alias: Restart Samba share po starcie HA
+  description: Po starcie Home Assistant odczekuje 2 minuty i restartuje aplikację
+    Samba share, żeby udziały SMB wstały już przy gotowej sieci.
+  triggers:
+  - trigger: homeassistant
+    event: start
+  actions:
+  - delay:
+      minutes: 2
+  - action: hassio.app_restart
+    data:
+      app: core_samba
+  mode: single
+- id: '1798275676580'
+  alias: Delta AC UPS przywróć wyjście
+  description: Wyjście AC Delty zasila serwer HA i komputer. Po wyłączeniu włącza
+    je z powrotem. Trzy wyłączenia z rzędu uznaje za awarię i przestaje przywracać.
+  triggers:
+  - trigger: switch.turned_off
+    target:
+      entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+    id: ac_off
+  - trigger: power.crossed_threshold
+    target:
+      entity_id: sensor.ecoflow_delta_3_plus_ac_out_power
+    options:
+      threshold:
+        type: below
+        value:
+          number: 5
+          unit_of_measurement: W
+      for: 00:00:20
+    id: ac_power_lost
+  - trigger: homeassistant
+    event: start
+    id: ha_start
+  conditions:
+  - condition: state
+    entity_id: input_boolean.delta_ac_awaria
+    state: 'off'
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: ha_start
+      sequence:
+      - delay: 00:01:30
+      - condition: state
+        entity_id: input_boolean.delta_ac_awaria
+        state: 'off'
+      - if:
+        - condition: switch.is_off
+          target:
+            entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+        then:
+        - action: switch.turn_on
+          target:
+            entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+      - if:
+        - condition: switch.is_off
+          target:
+            entity_id: switch.ecoflow_delta_3_plus_ac_always_on
+        then:
+        - action: switch.turn_on
+          target:
+            entity_id: switch.ecoflow_delta_3_plus_ac_always_on
+    default:
+    - if:
+      - condition: trigger
+        id: ac_power_lost
+      - condition: switch.is_on
+        target:
+          entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+      then:
+      - stop: AC jest włączone, spadek mocy nie oznacza wyłączenia wyjścia
+    - action: counter.increment
+      target:
+        entity_id: counter.delta_ac_wylaczenia_z_rzedu
+    - if:
+      - condition: numeric_state
+        entity_id: counter.delta_ac_wylaczenia_z_rzedu
+        above: 2
+      then:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.delta_ac_awaria
+      - action: notify.send_message
+        target:
+          entity_id: notify.s25
+        data:
+          title: Awaria UPS Delta AC
+          message: Wyjście AC Delty wyłączyło się 3 razy z rzędu. Automatyczne przywracanie
+            jest wstrzymane.
+      - action: notify.persistent_notification
+        data:
+          notification_id: delta_ac_awaria
+          title: Awaria UPS Delta AC
+          message: Wyjście AC Delty wyłączyło się 3 razy z rzędu. Automatyczne przywracanie
+            jest wstrzymane.
+      - stop: Trzy wyłączenia z rzędu
+      else:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+      - action: switch.turn_on
+        target:
+          entity_id: switch.ecoflow_delta_3_plus_ac_always_on
+      - delay: 00:00:15
+      - if:
+        - condition: switch.is_off
+          target:
+            entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+        then:
+        - action: counter.increment
+          target:
+            entity_id: counter.delta_ac_wylaczenia_z_rzedu
+        - if:
+          - condition: numeric_state
+            entity_id: counter.delta_ac_wylaczenia_z_rzedu
+            above: 2
+          then:
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.delta_ac_awaria
+          - action: notify.send_message
+            target:
+              entity_id: notify.s25
+            data:
+              title: Awaria UPS Delta AC
+              message: Nie udało się utrzymać wyjścia AC Delty po 3 próbach.
+          - action: notify.persistent_notification
+            data:
+              notification_id: delta_ac_awaria
+              title: Awaria UPS Delta AC
+              message: Nie udało się utrzymać wyjścia AC Delty po 3 próbach.
+          else:
+          - action: switch.turn_on
+            target:
+              entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+  mode: queued
+  max: 5
+- id: '1798275677572'
+  alias: Delta AC UPS reset licznika
+  description: Gdy wyjście AC Delty pozostanie włączone przez 2 minuty, zeruje licznik
+    kolejnych wyłączeń.
+  triggers:
+  - trigger: switch.turned_on
+    target:
+      entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+    options:
+      for: 00:02:00
+  actions:
+  - action: counter.reset
+    target:
+      entity_id: counter.delta_ac_wylaczenia_z_rzedu
+  mode: restart
+- id: '1798275677828'
+  alias: Delta AC UPS wznów po awarii
+  description: Po ręcznym skasowaniu awarii zeruje licznik i włącza wyjście AC, jeśli
+    jest wyłączone.
+  triggers:
+  - trigger: state
+    entity_id: input_boolean.delta_ac_awaria
+    from: 'on'
+    to: 'off'
+  actions:
+  - action: counter.reset
+    target:
+      entity_id: counter.delta_ac_wylaczenia_z_rzedu
+  - if:
+    - condition: switch.is_off
+      target:
+        entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+    then:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.ecoflow_delta_3_plus_ac_enabled
   mode: single
