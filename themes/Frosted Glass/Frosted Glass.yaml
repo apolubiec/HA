@@ -426,6 +426,51 @@ Frosted Glass:
           --token-color-deep-purple: rgb(var(--token-rgb-deep-purple));
           --token-color-light-blue: rgb(var(--token-rgb-light-blue));
         }
+        /* panel-sypialnia header hide */
+        {% set _panel_path = panel.fullUrlPath if panel is defined else '' %}
+        {% if _panel_path.startswith('panel-sypialnia') %}
+        .header {
+          display: none !important;
+        }
+        .header.edit-mode,
+        :host(.edit-mode) .header {
+          display: block !important;
+        }
+        hui-view-container#view,
+        #view {
+          padding-top: 0 !important;
+        }
+        :host(.edit-mode) #view,
+        :host(.edit-mode) hui-view-container#view {
+          padding-top: 56px !important;
+        }
+        :host {
+          --ha-view-sections-row-gap: 0px;
+          --ha-section-grid-row-gap: 4px;
+          --ha-section-grid-column-gap: 4px;
+        }
+        {% endif %}
+        /* night floor plan fills a portrait phone */
+        {% if _panel_path.startswith('dom-kopernika/noc') %}
+        @media (orientation: portrait) and (max-width: 900px) {
+          .header {
+            display: none !important;
+          }
+          .header.edit-mode,
+          :host(.edit-mode) .header {
+            display: block !important;
+          }
+          hui-view-container#view,
+          #view {
+            padding-top: 0 !important;
+            overflow: hidden !important;
+          }
+          :host(.edit-mode) #view,
+          :host(.edit-mode) hui-view-container#view {
+            padding-top: 56px !important;
+          }
+        }
+        {% endif %}
 
       # =========================
       # TYPOGRAPHY
@@ -1068,6 +1113,51 @@ Frosted Glass:
           --token-color-deep-purple: rgb(var(--token-rgb-deep-purple));
           --token-color-light-blue: rgb(var(--token-rgb-light-blue));
         }
+        /* panel-sypialnia header hide */
+        {% set _panel_path = panel.fullUrlPath if panel is defined else '' %}
+        {% if _panel_path.startswith('panel-sypialnia') %}
+        .header {
+          display: none !important;
+        }
+        .header.edit-mode,
+        :host(.edit-mode) .header {
+          display: block !important;
+        }
+        hui-view-container#view,
+        #view {
+          padding-top: 0 !important;
+        }
+        :host(.edit-mode) #view,
+        :host(.edit-mode) hui-view-container#view {
+          padding-top: 56px !important;
+        }
+        :host {
+          --ha-view-sections-row-gap: 0px;
+          --ha-section-grid-row-gap: 4px;
+          --ha-section-grid-column-gap: 4px;
+        }
+        {% endif %}
+        /* night floor plan fills a portrait phone */
+        {% if _panel_path.startswith('dom-kopernika/noc') %}
+        @media (orientation: portrait) and (max-width: 900px) {
+          .header {
+            display: none !important;
+          }
+          .header.edit-mode,
+          :host(.edit-mode) .header {
+            display: block !important;
+          }
+          hui-view-container#view,
+          #view {
+            padding-top: 0 !important;
+            overflow: hidden !important;
+          }
+          :host(.edit-mode) #view,
+          :host(.edit-mode) hui-view-container#view {
+            padding-top: 56px !important;
+          }
+        }
+        {% endif %}
 
       # =========================
       # TYPOGRAPHY

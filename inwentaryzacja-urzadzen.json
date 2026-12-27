@@ -1,0 +1,5435 @@
+{
+  "generated_at": "2026-12-26T17:18:35+01:00",
+  "location": "Dom Kopernika",
+  "sources": [
+    "Home Assistant device registry",
+    "UniFi Network diagnostics in Home Assistant",
+    "Home Assistant Supervisor health and apps",
+    "Local Windows inventory of computer AP",
+    "Local ARP table",
+    "Local UniFi Network API"
+  ],
+  "coverage": {
+    "ha_registry_devices_total": 216,
+    "inventory_devices": 131,
+    "with_serial_number": 18,
+    "with_production_date": 4,
+    "unifi_clients_seen": 92,
+    "limitations": [
+      "Większość urządzeń Zigbee, Z-Wave, Tuya i klientów sieciowych nie udostępnia numeru seryjnego ani daty produkcji.",
+      "Kontroler UniFi zwraca numer seryjny urządzeń sieciowych jako adres MAC bez dwukropków. Kod daty produkcji jest na naklejce i nie został odczytany z API.",
+      "Data produkcji jest podana tylko wtedy, gdy dało się ją odczytać z udokumentowanego formatu numeru seryjnego.",
+      "Nie logowano się do paneli Synology ani Proxmox, więc nie pobrano danych dostępnych wyłącznie tam.",
+      "UniFi Protect nie jest wczytany w Home Assistant, więc kamery Protect nie weszły do tej listy."
+    ],
+    "unifi_clients_online": 30,
+    "unifi_infrastructure_serials": 5
+  },
+  "devices": [
+    {
+      "name": "M5 Bluetooth proxy",
+      "category": "computer_or_network_appliance",
+      "area": "Sieć",
+      "manufacturer": "Espressif",
+      "model": "esp32",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "2026.12.2 (2026-12-25 22:14:56 +0100)",
+      "mac_addresses": [
+        "c8:85:41:45:a9:ac"
+      ],
+      "zigbee_ieee": null,
+      "integration": "esphome",
+      "ha_device_id": "b86a2c6f69db41024068bd0864813cdd",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "NAS Ziuta",
+      "category": "computer_or_network_appliance",
+      "area": "Sieć",
+      "manufacturer": "Synology",
+      "model": "DS216+",
+      "model_id": null,
+      "serial_number": "15C0NUN126305",
+      "production_date": {
+        "value": "2015-12",
+        "precision": "month",
+        "source": "decoded_from_synology_serial_prefix"
+      },
+      "hardware_version": null,
+      "software_version": "DSM 7.4.1-90080 Update 2",
+      "mac_addresses": [
+        "00:11:32:55:31:52"
+      ],
+      "zigbee_ieee": null,
+      "integration": "synology_dsm",
+      "ha_device_id": "e2e110eda312e5095806d4b896caa7f7",
+      "identifiers": [
+        [
+          "synology_dsm",
+          "15C0NUN126305"
+        ]
+      ],
+      "disabled": false,
+      "notes": []
+    },
+    {
+      "name": "SLZB-MR3U",
+      "category": "computer_or_network_appliance",
+      "area": "Sieć",
+      "manufacturer": "SMLIGHT",
+      "model": "SLZB-MR3U",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "core: v3.4.8 / zigbee: 20260416",
+      "mac_addresses": [
+        "70:af:09:bd:d6:e4"
+      ],
+      "zigbee_ieee": null,
+      "integration": "smlight",
+      "ha_device_id": "3c596de1818cfbab9f5b09d39629507a",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "ZIUTADS216 (Drive 1)",
+      "category": "computer_or_network_appliance",
+      "area": "Sieć",
+      "manufacturer": "WDC     ",
+      "model": "WD80EFBX-68AZZN0",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "85.00A85",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "synology_dsm",
+      "ha_device_id": "fbaf0ce26cce421b90abc59b5f9b4db1",
+      "identifiers": [
+        [
+          "synology_dsm",
+          "15C0NUN126305_sda"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "ZIUTADS216 (Drive 2)",
+      "category": "computer_or_network_appliance",
+      "area": "Sieć",
+      "manufacturer": "WDC     ",
+      "model": "WD80EFZX-68UW8N0",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "83.H0A83",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "synology_dsm",
+      "ha_device_id": "9e7325d36ed1e1b6bac571f56f7d1c1e",
+      "identifiers": [
+        [
+          "synology_dsm",
+          "15C0NUN126305_sdb"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "ZIUTADS216 (Volume 1)",
+      "category": "computer_or_network_appliance",
+      "area": "Sieć",
+      "manufacturer": "Synology",
+      "model": "DS216+",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "DSM 7.4.1-90080 Update 2",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "synology_dsm",
+      "ha_device_id": "d0a71757734880c977ac82f69eda835c",
+      "identifiers": [
+        [
+          "synology_dsm",
+          "15C0NUN126305_volume_1"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "m5-btproxy (C8:85:41:45:A9:AE)",
+      "category": "computer_or_network_appliance",
+      "area": "Sypialnia",
+      "manufacturer": "Espressif Inc. (esphome)",
+      "model": "esp32",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "bluetooth",
+      "ha_device_id": "6314e94d08fc6ef4d1191b3b9b1c1f44",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Cetek Victron",
+      "category": "energy",
+      "area": "Rodos",
+      "manufacturer": "Victron Energy",
+      "model": "Shelly Switch",
+      "model_id": null,
+      "serial_number": "70AF09F538B4",
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "victron_gx",
+      "ha_device_id": "5b32a4106ce6eec1c3dfe31fff924a8f",
+      "identifiers": [
+        [
+          "victron_gx",
+          "b827ebbba473_acload_50"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "GX internal relay 1",
+      "category": "energy",
+      "area": "Rodos",
+      "manufacturer": "Victron Energy",
+      "model": "GX internal relay 1",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "victron_gx",
+      "ha_device_id": "9d345cef32b53935106a2f0f82c26af7",
+      "identifiers": [
+        [
+          "victron_gx",
+          "b827ebbba473_system_0_output_0"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "MPPT Rodos",
+      "category": "energy",
+      "area": "Rodos",
+      "manufacturer": "Victron Energy",
+      "model": "SmartSolar Charger MPPT 100/20 48V",
+      "model_id": null,
+      "serial_number": "HQ2546ZHDE7",
+      "production_date": {
+        "value": "2025-W46",
+        "week_start": "2025-11-10",
+        "precision": "iso_week",
+        "source": "decoded_from_victron_serial_HQYYWW"
+      },
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "victron_gx",
+      "ha_device_id": "b72b770e55dc640947203220fd819daa",
+      "identifiers": [
+        [
+          "victron_gx",
+          "b827ebbba473_solarcharger_288"
+        ]
+      ],
+      "disabled": false,
+      "notes": []
+    },
+    {
+      "name": "Monitor akumulatora",
+      "category": "energy",
+      "area": "Rodos",
+      "manufacturer": "Victron Energy",
+      "model": "SmartShunt 300A",
+      "model_id": null,
+      "serial_number": "HQ2537ZFY9X",
+      "production_date": {
+        "value": "2025-W37",
+        "week_start": "2025-09-08",
+        "precision": "iso_week",
+        "source": "decoded_from_victron_serial_HQYYWW"
+      },
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "victron_gx",
+      "ha_device_id": "c738f6fd6e806ad55d18a936979fa1ff",
+      "identifiers": [
+        [
+          "victron_gx",
+          "b827ebbba473_battery_289"
+        ]
+      ],
+      "disabled": false,
+      "notes": []
+    },
+    {
+      "name": "Raspberry Pi Rodos",
+      "category": "energy",
+      "area": "Rodos",
+      "manufacturer": "Victron Energy",
+      "model": "Raspberry Pi",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "victron_gx",
+      "ha_device_id": "133071936af0a659b91b7f5167fbcfda",
+      "identifiers": [
+        [
+          "victron_gx",
+          "b827ebbba473_temperature_29"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Victron GX",
+      "category": "energy",
+      "area": "Rodos",
+      "manufacturer": "Victron Energy",
+      "model": "GX Device",
+      "model_id": null,
+      "serial_number": "b827ebbba473",
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "victron_gx",
+      "ha_device_id": "3bbfb6f9ea36dab884e5c0d909c686cb",
+      "identifiers": [
+        [
+          "victron_gx",
+          "b827ebbba473_system_0"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "EcoFlow DELTA 3 Plus",
+      "category": "energy",
+      "area": "Sypialnia",
+      "manufacturer": "EcoFlow",
+      "model": "DELTA_3",
+      "model_id": null,
+      "serial_number": "P351ZE1APJ161386",
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "ecoflow_cloud",
+      "ha_device_id": "3cdefacc10dad0e667a61c90bea6797a",
+      "identifiers": [
+        [
+          "ecoflow_cloud",
+          "P351ZE1APJ161386"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "WattCycle",
+      "category": "energy",
+      "area": "Sypialnia",
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": "WTcHaA026030582",
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "1001_10016SW11L0829",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "bms_ble",
+      "ha_device_id": "67def7963e91b4bd984d5ddaea891f81",
+      "identifiers": [
+        [
+          "bms_ble",
+          "C0:D6:3C:5A:28:63"
+        ],
+        [
+          "bluetooth",
+          "C0:D6:3C:5A:28:63"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Hulajnoga",
+      "category": "home_automation",
+      "area": "Garaż",
+      "manufacturer": "纳恩博",
+      "model": "ninebot.scooter.v1",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "1.1.0_0002",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "xiaomi_home",
+      "ha_device_id": "5ddd8eb3bb67a694328a197cdc487ccd",
+      "identifiers": [
+        [
+          "xiaomi_home",
+          "de_blt_1_ujsmg70p4800"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Czujnik korytarz",
+      "category": "home_automation",
+      "area": "Korytarz",
+      "manufacturer": "AEON Labs",
+      "model": "DSB05",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "1.18",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "zwave_js",
+      "ha_device_id": "e48ac2b5094f172c7680421f3da33a9f",
+      "identifiers": [
+        [
+          "zwave_js",
+          "3469644248-3-134:2:5"
+        ],
+        [
+          "zwave_js",
+          "3469644248-3"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Licznik 3 fazy KWS-306WF T1",
+      "category": "home_automation",
+      "area": "Korytarz",
+      "manufacturer": "Komsi",
+      "model": "KWS-306WF",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "tuya_local",
+      "ha_device_id": "d971c07a3ce12533bfcc09727e0fbc6c",
+      "identifiers": [
+        [
+          "tuya_local",
+          "bf5e2bdd6146e122060sqq"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Podgrzewacz wody",
+      "category": "home_automation",
+      "area": "Korytarz",
+      "manufacturer": "IKEA of Sweden",
+      "model": "GRILLPLATS Plug",
+      "model_id": "4096",
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": "P2.0",
+      "software_version": "1.4.12",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "matter",
+      "ha_device_id": "034bc84021edd9838c07cf787e2a16d9",
+      "identifiers": [
+        [
+          "matter",
+          "deviceid_FB5096247F14AF90-0000000000000003-MatterNodeDevice"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Piekarnik",
+      "category": "home_automation",
+      "area": "Kuchnia",
+      "manufacturer": "Samsung Electronics",
+      "model": "TP2X_DA-KS-OVEN-0101X",
+      "model_id": null,
+      "serial_number": "0C587WAT300126V",
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "AKS-WW-TP2-21-OVEN-1_40230125",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "localthings",
+      "ha_device_id": "905855efa42758b3b3287d57c1c2d140",
+      "identifiers": [
+        [
+          "localthings",
+          "4c165bfa-a449-9230-5ac0-68e0679c398f"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Piekarnik dolna komora",
+      "category": "home_automation",
+      "area": "Kuchnia",
+      "manufacturer": "Samsung Electronics",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "localthings",
+      "ha_device_id": "8dfc9db7e3d5266c81b7758604f593bc",
+      "identifiers": [
+        [
+          "localthings",
+          "4c165bfa-a449-9230-5ac0-68e0679c398f_1"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Włącznik kuchnia",
+      "category": "home_automation",
+      "area": "Kuchnia",
+      "manufacturer": "IKEA of Sweden",
+      "model": "Remote Control N2",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "0x00010024",
+      "mac_addresses": [],
+      "zigbee_ieee": "04:0d:84:ff:fe:c3:fb:19",
+      "integration": "zha",
+      "ha_device_id": "fd12247c08fd1b2b9cfeb90e4716e663",
+      "identifiers": [
+        [
+          "zha",
+          "04:0d:84:ff:fe:c3:fb:19"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Światła kuchnia",
+      "category": "home_automation",
+      "area": "Kuchnia",
+      "manufacturer": "Qubino",
+      "model": "ZMNHBA",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "1.12",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "zwave_js",
+      "ha_device_id": "af0d7e95ccbbb6b11fed3e629050e66e",
+      "identifiers": [
+        [
+          "zwave_js",
+          "3469644248-14"
+        ],
+        [
+          "zwave_js",
+          "3469644248-14-345:2:1"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Światło Maćka",
+      "category": "home_automation",
+      "area": "Pokój Maćka",
+      "manufacturer": "Shenzhen Neo Electronics Co., Ltd.",
+      "model": "EU-1",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "1.1",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "zwave_js",
+      "ha_device_id": "b97a639bc8c1c18e53aaede9f1d0ac53",
+      "identifiers": [
+        [
+          "zwave_js",
+          "3469644248-8-600:3:4236"
+        ],
+        [
+          "zwave_js",
+          "3469644248-8"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Kanał 1",
+      "category": "home_automation",
+      "area": "Pokój Miłosza",
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "zwave_js",
+      "ha_device_id": "ecceb0abf3088fa804d83766eadc2b98",
+      "identifiers": [
+        [
+          "zwave_js",
+          "3469644248-9-1"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Kanał 2",
+      "category": "home_automation",
+      "area": "Pokój Miłosza",
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "zwave_js",
+      "ha_device_id": "c70cd080f77a0a2df122c1792dcbe3bf",
+      "identifiers": [
+        [
+          "zwave_js",
+          "3469644248-9-2"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Lampki Miłosza",
+      "category": "home_automation",
+      "area": "Pokój Miłosza",
+      "manufacturer": "Tuya",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "tuya_local",
+      "ha_device_id": "cad87b46e25a0648422506d16bb26a39",
+      "identifiers": [
+        [
+          "tuya_local",
+          "bf89bad21b866c3839dqcs"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Światło Miłosza",
+      "category": "home_automation",
+      "area": "Pokój Miłosza",
+      "manufacturer": "Qubino",
+      "model": "ZMNHBD",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "1.2",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "zwave_js",
+      "ha_device_id": "b9c7881a1ff237e7f71d47a385846e50",
+      "identifiers": [
+        [
+          "zwave_js",
+          "3469644248-9"
+        ],
+        [
+          "zwave_js",
+          "3469644248-9-345:2:81"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Cetek",
+      "category": "home_automation",
+      "area": "Rodos",
+      "manufacturer": "Shelly",
+      "model": "Shelly Plug M Gen3",
+      "model_id": "S3PL-30110EU",
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": "gen3",
+      "software_version": "20261222-112051/2.2.2-gf206e06",
+      "mac_addresses": [
+        "70:af:09:f5:38:b4"
+      ],
+      "zigbee_ieee": null,
+      "integration": "shelly",
+      "ha_device_id": "5be980477685b1b406d3e46bae583df0",
+      "identifiers": [
+        [
+          "shelly",
+          "70AF09F538B4"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Inwerter GC",
+      "category": "home_automation",
+      "area": "Rodos",
+      "manufacturer": "Tuya",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "tuya_local",
+      "ha_device_id": "35f36950b807be73a820935f2a991da4",
+      "identifiers": [
+        [
+          "tuya_local",
+          "bf50a74be43ffd9a11qyiv"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Kamera",
+      "category": "home_automation",
+      "area": "Rodos",
+      "manufacturer": "小白",
+      "model": "chuangmi.camera.ipc019",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "4.3.9_0445",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "xiaomi_home",
+      "ha_device_id": "dda589863a6941f21fe0f2c4ef4ed6c3",
+      "identifiers": [
+        [
+          "xiaomi_home",
+          "de_368643666"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Rodos",
+      "category": "home_automation",
+      "area": "Rodos",
+      "manufacturer": "Tuya",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "tuya_local",
+      "ha_device_id": "22967c7bb80efbd85f27e9c5196d275c",
+      "identifiers": [
+        [
+          "tuya_local",
+          "bff4a5dc80d749914blihe"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "BILRESA 2",
+      "category": "home_automation",
+      "area": "Salon",
+      "manufacturer": "IKEA of Sweden",
+      "model": "BILRESA dual button",
+      "model_id": "32769",
+      "serial_number": "6CD8FB000022A39E",
+      "production_date": null,
+      "hardware_version": "P2.0",
+      "software_version": "1.9.15",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "matter",
+      "ha_device_id": "b717209f229b6f15c707440e26bbad5f",
+      "identifiers": [
+        [
+          "matter",
+          "deviceid_FB5096247F14AF90-0000000000000002-MatterNodeDevice"
+        ],
+        [
+          "matter",
+          "serial_6CD8FB000022A39E"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Balkon",
+      "category": "home_automation",
+      "area": "Salon",
+      "manufacturer": "IKEA of Sweden",
+      "model": "PARASOLL Door/Window Sensor",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "0x01000019",
+      "mac_addresses": [],
+      "zigbee_ieee": "f0:fd:45:ff:fe:f8:c2:b6",
+      "integration": "zha",
+      "ha_device_id": "e4df90eb49cd7542f38eb3e9fe37d60c",
+      "identifiers": [
+        [
+          "zha",
+          "f0:fd:45:ff:fe:f8:c2:b6"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Czujnik salon",
+      "category": "home_automation",
+      "area": "Salon",
+      "manufacturer": "Xiaomi",
+      "model": "LYWSD03MMC",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "0x11003001",
+      "mac_addresses": [],
+      "zigbee_ieee": "a4:c1:38:d1:fa:85:92:dd",
+      "integration": "zha",
+      "ha_device_id": "781c2ac5b12b83458d06a977f44346a3",
+      "identifiers": [
+        [
+          "zha",
+          "a4:c1:38:d1:fa:85:92:dd"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Lampki choinka",
+      "category": "home_automation",
+      "area": "Salon",
+      "manufacturer": "Tuya",
+      "model": "Mini smart switch",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "tuya_local",
+      "ha_device_id": "70d43bc2a47d3e65c0a32bbe694d17f5",
+      "identifiers": [
+        [
+          "tuya_local",
+          "bffbb40a41e23fafccvni8"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Salon",
+      "category": "home_automation",
+      "area": "Salon",
+      "manufacturer": "Philio Technology Corp",
+      "model": "PAN04",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "1.0",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "zwave_js",
+      "ha_device_id": "de24ebf11cc3cfba8b7704803bfce4b5",
+      "identifiers": [
+        [
+          "zwave_js",
+          "3469644248-4-316:1:3"
+        ],
+        [
+          "zwave_js",
+          "3469644248-4"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Home Assistant Connect ZWA-2",
+      "category": "home_automation",
+      "area": "Sieć",
+      "manufacturer": "Nabu Casa",
+      "model": "NC-ZWA-9734",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "1.4",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "zwave_js",
+      "ha_device_id": "7e3b72cd570de40e75c83b0a848992b2",
+      "identifiers": [
+        [
+          "zwave_js",
+          "3469644248-1"
+        ],
+        [
+          "zwave_js",
+          "3469644248-1-1126:1:1"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Koordynator Zigbee",
+      "category": "home_automation",
+      "area": "Sieć",
+      "manufacturer": "Texas Instruments",
+      "model": "CC2652",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": "00:12:4b:00:38:a8:4e:e5",
+      "integration": "zha",
+      "ha_device_id": "53f1f9500bbda2e8580cd805b70e8523",
+      "identifiers": [
+        [
+          "zha",
+          "00:12:4b:00:38:a8:4e:e5"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Mi Smart Home Hub",
+      "category": "home_automation",
+      "area": "Sieć",
+      "manufacturer": "Aqara",
+      "model": "lumi.gateway.mgl03",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "1.5.0_0026",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "xiaomi_home",
+      "ha_device_id": "82b13c71a00e8b0e1613505bd9941f11",
+      "identifiers": [
+        [
+          "xiaomi_home",
+          "de_463633968"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "BILRESA 1",
+      "category": "home_automation",
+      "area": "Sypialnia",
+      "manufacturer": "IKEA of Sweden",
+      "model": "BILRESA dual button",
+      "model_id": "32769",
+      "serial_number": "1035970000A85F64",
+      "production_date": null,
+      "hardware_version": "P2.0",
+      "software_version": "1.9.15",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "matter",
+      "ha_device_id": "09dd7f89f1ea4429725ae3ebb138c48f",
+      "identifiers": [
+        [
+          "matter",
+          "serial_1035970000A85F64"
+        ],
+        [
+          "matter",
+          "deviceid_FB5096247F14AF90-0000000000000001-MatterNodeDevice"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Czujnik otwarcia balkon",
+      "category": "home_automation",
+      "area": "Sypialnia",
+      "manufacturer": "Everspring",
+      "model": "SM103",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "1.3",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "zwave_js",
+      "ha_device_id": "e5533b447ccec8f21dcf041d621f404a",
+      "identifiers": [
+        [
+          "zwave_js",
+          "3469644248-2-96:2:1"
+        ],
+        [
+          "zwave_js",
+          "3469644248-2"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Ładowarka Realme",
+      "category": "home_automation",
+      "area": "Sypialnia",
+      "manufacturer": "Tuya",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "tuya_local",
+      "ha_device_id": "7c140be0ae41ca2472b1880cedc4ebf3",
+      "identifiers": [
+        [
+          "tuya_local",
+          "bf32047a952c6f25a1l8y6"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Gniazdko zasila ładowarkę telefonu Realme. Wcześniej było używane jako zasilanie drukarki OKI.",
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Klarta Forste 4",
+      "category": "home_automation",
+      "area": "Sypialnia",
+      "manufacturer": "Klarta",
+      "model": "Forste 4",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "tuya_local",
+      "ha_device_id": "b7beaf5420a20b56d34af9e3d196b53d",
+      "identifiers": [
+        [
+          "tuya_local",
+          "bfccec6fd506e8678fn4uk"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Komputer AP",
+      "category": "home_automation",
+      "area": "Sypialnia",
+      "manufacturer": "SONOFF",
+      "model": "S60ZBTPF",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "0x00002103",
+      "mac_addresses": [],
+      "zigbee_ieee": "a4:c1:38:11:4e:d9:ff:ff",
+      "integration": "zha",
+      "ha_device_id": "9ddaf765cd6ecb42e4494aff17e61355",
+      "identifiers": [
+        [
+          "zha",
+          "a4:c1:38:11:4e:d9:ff:ff"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Lampka Andrzeja",
+      "category": "home_automation",
+      "area": "Sypialnia",
+      "manufacturer": "Yeelight Technology",
+      "model": "MJCTD02YL",
+      "model_id": null,
+      "serial_number": "360946205",
+      "production_date": null,
+      "hardware_version": "1.2.0",
+      "software_version": "2.1.47",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "homekit_controller",
+      "ha_device_id": "aa4b3ac49d49aaf00009948c3e967f82",
+      "identifiers": [
+        [
+          "homekit_controller:accessory-id",
+          "82:7B:EA:20:18:D2:aid:1"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Lampka Eli",
+      "category": "home_automation",
+      "area": "Sypialnia",
+      "manufacturer": "Yeelight Technology",
+      "model": "MJCTD02YL",
+      "model_id": null,
+      "serial_number": "360993881",
+      "production_date": null,
+      "hardware_version": "1.2.0",
+      "software_version": "2.1.47",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "homekit_controller",
+      "ha_device_id": "9f688d446d8aaade1dbc5f02b16d76e2",
+      "identifiers": [
+        [
+          "homekit_controller:accessory-id",
+          "4C:33:94:BC:2E:BE:aid:1"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Lampka nocna Andrzej",
+      "category": "home_automation",
+      "area": "Sypialnia",
+      "manufacturer": "Yeelight",
+      "model": "yeelink.light.bslamp2",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "2.1.7_0047",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "xiaomi_home",
+      "ha_device_id": "0dac9d5fa0f0ef49d4cdaff8ea8ae463",
+      "identifiers": [
+        [
+          "xiaomi_home",
+          "de_360946205"
+        ]
+      ],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Lampka nocna Andrzeja",
+      "category": "home_automation",
+      "area": "Sypialnia",
+      "manufacturer": "SONOFF",
+      "model": "S60ZBTPF",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "0x00002103",
+      "mac_addresses": [],
+      "zigbee_ieee": "a4:c1:38:11:ad:44:ff:ff",
+      "integration": "zha",
+      "ha_device_id": "99b50e841b0384a04235dcb2554977b9",
+      "identifiers": [
+        [
+          "zha",
+          "a4:c1:38:11:ad:44:ff:ff"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Lampka nocna Eli",
+      "category": "home_automation",
+      "area": "Sypialnia",
+      "manufacturer": "Yeelight",
+      "model": "yeelink.light.bslamp2",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "2.1.7_0047",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "xiaomi_home",
+      "ha_device_id": "89964f2b2a98e0a2114f6124d92d66ae",
+      "identifiers": [
+        [
+          "xiaomi_home",
+          "de_360993881"
+        ]
+      ],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "P 2",
+      "category": "home_automation",
+      "area": "Sypialnia",
+      "manufacturer": "Tuya",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "tuya_local",
+      "ha_device_id": "7ee3829e73d6b03eabd9cb9ab0ed651a",
+      "identifiers": [
+        [
+          "tuya_local",
+          "73634132ec94cb806f06"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "P 3",
+      "category": "home_automation",
+      "area": "Sypialnia",
+      "manufacturer": "Tuya",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "tuya_local",
+      "ha_device_id": "6991ce083e57a73efb753b7b1b0a8345",
+      "identifiers": [
+        [
+          "tuya_local",
+          "66110258ec94cb80a704"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "P1",
+      "category": "home_automation",
+      "area": "Sypialnia",
+      "manufacturer": "Tuya",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "tuya_local",
+      "ha_device_id": "7f90e921eccd293d065728d074d62a5d",
+      "identifiers": [
+        [
+          "tuya_local",
+          "73634132ec94cb803fbd"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Włącznik sypialnia",
+      "category": "home_automation",
+      "area": "Sypialnia",
+      "manufacturer": "IKEA of Sweden",
+      "model": "Remote Control N2",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "0x00010024",
+      "mac_addresses": [],
+      "zigbee_ieee": "04:0d:84:ff:fe:c4:00:6e",
+      "integration": "zha",
+      "ha_device_id": "02fdd26c4812e858bdba0b34d7888518",
+      "identifiers": [
+        [
+          "zha",
+          "04:0d:84:ff:fe:c4:00:6e"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Czujnik zalania",
+      "category": "home_automation",
+      "area": "Toaleta pralka",
+      "manufacturer": "_TZ3000_0s9gukzt",
+      "model": "TS0207",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "0x00000044",
+      "mac_addresses": [],
+      "zigbee_ieee": "a4:c1:38:55:9f:16:0c:cf",
+      "integration": "zha",
+      "ha_device_id": "44862044aa896deba923f7d5d8868001",
+      "identifiers": [
+        [
+          "zha",
+          "a4:c1:38:55:9f:16:0c:cf"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Kuchnia",
+      "category": "media",
+      "area": "Kuchnia",
+      "manufacturer": "Yamaha Corporation",
+      "model": "WX-021",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "2.12",
+      "mac_addresses": [
+        "64:cc:22:a6:0d:cb",
+        "64:cc:22:a6:0d:ca"
+      ],
+      "zigbee_ieee": null,
+      "integration": "yamaha_musiccast",
+      "ha_device_id": "85fdfb056bfea35b40f005baaa305395",
+      "identifiers": [
+        [
+          "yamaha_musiccast",
+          "64CC22A60DCA"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Salon",
+      "category": "media",
+      "area": "Salon",
+      "manufacturer": "Yamaha Corporation",
+      "model": "RX-V685",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "2.17",
+      "mac_addresses": [
+        "bc:30:d9:66:f0:35",
+        "bc:30:d9:66:f0:34"
+      ],
+      "zigbee_ieee": null,
+      "integration": "yamaha_musiccast",
+      "ha_device_id": "3c6d628087c5f3ce411ef5efc66387d4",
+      "identifiers": [
+        [
+          "yamaha_musiccast",
+          "BC30D966F034"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Salon strefa 2",
+      "category": "media",
+      "area": "Salon",
+      "manufacturer": "Yamaha Corporation",
+      "model": "RX-V685",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "2.17",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "yamaha_musiccast",
+      "ha_device_id": "22faff88acd79edc1b5ec3db544977cc",
+      "identifiers": [
+        [
+          "yamaha_musiccast",
+          "BC30D966F034_zone2"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "TV salon",
+      "category": "media",
+      "area": "Salon",
+      "manufacturer": "Sony",
+      "model": "BRAVIA 4K 2015",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "cast",
+      "ha_device_id": "4ecbbabab23e14e21731030c687c3d5a",
+      "identifiers": [
+        [
+          "cast",
+          "def7b7e3979986f1a1bdd49083307bf4"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "TV salon",
+      "category": "media",
+      "area": "Salon",
+      "manufacturer": "Sony",
+      "model": "BRAVIA 4K 2015",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "40:49:0f:b8:aa:10"
+      ],
+      "zigbee_ieee": null,
+      "integration": "androidtv_remote",
+      "ha_device_id": "7d158ae38a52518003e01323a5ea2878",
+      "identifiers": [
+        [
+          "androidtv_remote",
+          "40:49:0f:b8:aa:10"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "TV salon",
+      "category": "media",
+      "area": "Salon",
+      "manufacturer": "Sony Corporation",
+      "model": "MediaRenderer",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "10:4f:a8:b4:ce:45"
+      ],
+      "zigbee_ieee": null,
+      "integration": "dlna_dmr",
+      "ha_device_id": "e6f109627e447bc53561c8637bc0a00e",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Chromecast Rodos",
+      "category": "media",
+      "area": "Rodos",
+      "manufacturer": "Google Inc.",
+      "model": "Chromecast HD",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "cast",
+      "ha_device_id": "66166dd3e932db42b2d7e49b0ba827a4",
+      "identifiers": [
+        [
+          "cast",
+          "0a9667c87e9e62ff80494d77b39c9a9f"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Sypialnia",
+      "category": "media",
+      "area": "Sypialnia",
+      "manufacturer": "Yamaha Corporation",
+      "model": "WX-021",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "2.12",
+      "mac_addresses": [
+        "64:cc:22:a6:0f:03",
+        "64:cc:22:a6:0f:02"
+      ],
+      "zigbee_ieee": null,
+      "integration": "yamaha_musiccast",
+      "ha_device_id": "eb54aa9363fbcb0622bf4cc3c38fb717",
+      "identifiers": [
+        [
+          "yamaha_musiccast",
+          "64CC22A60F02"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "TV Box sypialnia",
+      "category": "media",
+      "area": "Sypialnia",
+      "manufacturer": "Xiaomi",
+      "model": "MiTV-AFMU0",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "cast",
+      "ha_device_id": "ec1160689c1ac2ba4ff70d2c55c5bfd0",
+      "identifiers": [
+        [
+          "cast",
+          "3665861589c5e7042137e5275f37c882"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "TV Box sypialnia",
+      "category": "media",
+      "area": "Sypialnia",
+      "manufacturer": "Xiaomi",
+      "model": "MiTV-AFMU0",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "9c:9d:07:8d:c0:e9"
+      ],
+      "zigbee_ieee": null,
+      "integration": "androidtv_remote",
+      "ha_device_id": "f0ea1d1c900efcd60a6694631c421f2c",
+      "identifiers": [
+        [
+          "androidtv_remote",
+          "9c:9d:07:8d:c0:e9"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "TV sypialnia",
+      "category": "media",
+      "area": "Sypialnia",
+      "manufacturer": "Sony Corporation",
+      "model": "KDL-32W700B",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "70:26:05:4e:f9:31"
+      ],
+      "zigbee_ieee": null,
+      "integration": "dlna_dmr",
+      "ha_device_id": "cd52eb5ce2204470c4c197fb15e63bb1",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "SONY Visual Products Inc.",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "70:26:05:4e:f9:31"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "427f1b94bb247a9d597f425f006609ac",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "60:f2:42:3c:01:00"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "28064a21f23ff4c679c7684407fee4c2",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "c6:d0:bc:97:f7:a3"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "47056648379cd48e4295659274f5629f",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Lumi United Technology Co., Ltd",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "54:ef:44:36:80:e7"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "2083a9e8ad8a350a1ec01f0033eaf9df",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "70:51:d0:ae:00:00"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "7187c8935271d246f7ddff8ccee866c0",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "52:df:76:88:d7:d8"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "fad65755f921a7cb7151bd3941bc60d0",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "9e:25:49:32:4e:72"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "03757b2a8feca91d81ebd338b2ee1441",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Delta 3 Plus",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "98:a3:16:7e:b1:e8"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "6bf29748dee84a4936fac676b4c44cca",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Drukarka",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Tuya Smart Inc.",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "a0:92:08:7e:74:2b"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "bb0053c6b8cfb8537988865a9d6f539c",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "EP",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Intel Corporate",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "2c:8d:b1:ee:80:b3"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "d5b58e895d182682f0df2c97f6caacec",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Galaxy-S25-Ultra",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "d2:d2:a1:fa:02:5b"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "01333c68df43d076669e7a52fd140488",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Galaxy-S25-Ultra",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "7a:dd:c3:91:dc:67"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "064464da0d3395e99232fadb5302361f",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "HUAWEI P20 Pro Maciej",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Huawei Technologies Co.,Ltd",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "3c:cd:5d:7c:d9:35"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "42bf959516624aab08d7c0a7f3bd9244",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Klarta 4",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "fc:3c:d7:cb:c3:d9"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "55121b100de94485889326108a962742",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Licznik 3 fazy",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "20:f1:b2:c3:20:8b"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "5d3462cb2c115fe4e25e910cbd99fb17",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "MBI-302355",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Intel Corporate",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "10:91:d1:0c:26:50"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "5f7dcf87a7b80d31bc6b266885937613",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "MC363",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Oki Electric Industry Co., Ltd.",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "00:25:36:51:67:d7"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "c85592d5699f1d8dd8ce5df90998fbf7",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "MI",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Intel Corporate",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "70:9c:d1:0c:f6:5c"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "179f591661bc50e4fcdcfed3c85612d3",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Maciek komputer",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "IntelCor",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "a4:34:d9:5d:d4:82"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "36c94337d7952cf8f61b890024ede4ad",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Mini",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Universal Global Scientific Industrial Co., Ltd.",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "04:7b:cb:b7:3f:8e"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "a2b6ef273893aea129515b0613b22006",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "NEO5800X",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Intel Corporate",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "dc:1b:a1:37:b6:49"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "faeb0492a70476f8e3be1b475fb2094f",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Oki MC363",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "WistronN",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "b8:b7:f1:08:b7:43"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "ef9949e00302a047241ec38a2bb740ec",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Onyx Boox Nova 3",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "AirgoNet",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "00:0a:f5:cf:52:2c"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "3edaf3a24c81417326aa4044e656bec2",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Podgrzewacz",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Tuya Smart Inc.",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "a0:92:08:7e:a2:2e"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "3f68cf59d97247e4761b11a03f3db077",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "SLZB-MR3U",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "72:af:09:bd:d6:e4"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "0c89b82f20c765fdc7164101930c4238",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Samsung-Oven",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Seongji Industry Company",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "40:ca:63:54:16:44"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "402db16d23ad2b5f1bf1139899c69082",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Tesla",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Tesla,Inc.",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "0c:29:8f:8e:48:49"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "4c6eb3b428eb2dcf532b801c2da5c27f",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Tuya P1",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Espressif Inc.",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "ec:94:cb:80:3f:bd"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "53395682072a26ad2705c44f4468ebee",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Urzadzenie-S22-uzytkownika-Ela",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "e2:d3:d3:a9:b3:94"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "954822cfc63cb009907aa372890708bf",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "WILC",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Garmin International",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "b4:c2:6a:25:35:94"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "d1310ff70c903d02bebf68f8488828c1",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Włącznik biurko",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "00:33:7a:8e:64:4a"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "8f5b053e35b3448a5726031a6f4bb66f",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Xiaomi-TV-Box",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "9c:9d:07:8d:c0:e8"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "08b9ff9da3aee8da929885b8927a528f",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "ZAFIRA",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Microsoft",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "58:82:a8:56:8f:bc"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "9450cf39be5f03838e44fbe9ecdf0c04",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "android-7d0de34aca8e61b4",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Hon Hai Precision Ind. Co.,Ltd.",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "40:49:0f:b8:aa:0f"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "7a38c6a1545d6f29b8e3c48bbeab3674",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "apolubiec-A520I-AC",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "30:56:0f:44:d6:c9"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "075706b3af5c97b0efb298c6afb76a99",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "apolubiec-A520I-AC",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "50:bb:b5:43:db:05"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "b59b1e1263b7e2faff075a8c6202a1ea",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "home-assistant-zwa-2-0e62b6",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Nabu Casa, Inc.",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "20:f8:3b:0e:62:b6"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "052742b71f03d582dbccaa0ff564cbb8",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "homeassistant",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "02:70:e4:1e:a6:68"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "2d9289fbe525cf92b2222dea0858936a",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "iPhone",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "0e:fe:ef:28:61:3e"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "a1f4f84e6a55c34136c75640e2b34378",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "iPhone",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "16:96:f8:7f:b5:32"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "8d14595de694faa0e8d04729a3045e9f",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "realme-Ela",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "b2:e6:36:9f:9a:38"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "a4abb5632d2e9d4bcb05db0097ae3682",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "yeelink-light-bslamp2_mibt7AEE",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Beijing Xiaomi Mobile Software Co., Ltd",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "54:48:e6:76:7a:ee"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "808c50092a024c12271972d21289ecb2",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "yeelink-light-bslamp2_mibtC0B2",
+      "category": "network_client",
+      "area": null,
+      "manufacturer": "Beijing Xiaomi Mobile Software Co., Ltd",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "54:48:e6:75:c0:b2"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "43fe10d815f53763fc86a8f68f830f57",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Amplituner salon",
+      "category": "network_client",
+      "area": "Salon",
+      "manufacturer": "Arcadyan",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "bc:30:d9:66:f0:34"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "f8dc41ae2d612c51d1092cf9bcb4bf4d",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Głośnik kuchnia",
+      "category": "network_client",
+      "area": "Salon",
+      "manufacturer": "Arcadyan",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "64:cc:22:a6:0d:cb"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "ead0aa27ecafcb3f1da7473de2c7a60a",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "M5 bluetooth-proxy",
+      "category": "network_client",
+      "area": "Salon",
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "c8:85:41:45:a9:ac"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "bbe71a4397ec06c155ea16bbdc38faca",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "TV salon",
+      "category": "network_client",
+      "area": "Salon",
+      "manufacturer": "Sony",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "10:4f:a8:b4:ce:45"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "203ca5cf378f61df7b7bc8657775a3eb",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Ziuta216ds",
+      "category": "network_client",
+      "area": "Salon",
+      "manufacturer": "Synology Incorporated",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "00:11:32:55:31:52"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "d5b3e358c52138e346f67b98e5d846f5",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "GLKVM 1",
+      "category": "network_client",
+      "area": "Sieć",
+      "manufacturer": "GL Technologies (Hong Kong) Limited",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "94:83:c4:c2:9d:84"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "3853684588d2c51c4d81db49e2585bd6",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "GLKVM 2",
+      "category": "network_client",
+      "area": "Sieć",
+      "manufacturer": "GL Technologies (Hong Kong) Limited",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "94:83:c4:d3:ea:a9"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "2774e5d57e66d2081d3040bcd08f7ef3",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Proxmox HP",
+      "category": "network_client",
+      "area": "Sieć",
+      "manufacturer": "HP Inc.",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "e8:d8:d1:45:26:c8"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "905c1c39b0b589f7bcdbf0df85ebaffb",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "adguard",
+      "category": "network_client",
+      "area": "Sieć",
+      "manufacturer": "Proxmox Server Solutions GmbH",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "bc:24:11:e5:30:1c"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "e965c065cbe47b88449e8afa86d5fecf",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "AP",
+      "category": "network_client",
+      "area": "Sypialnia",
+      "manufacturer": "Micro-Star INTL CO., LTD.",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "00:d8:61:bd:55:61"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "7af42fdae1339bc202740262354d074d",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Głośnik Sypialnia",
+      "category": "network_client",
+      "area": "Sypialnia",
+      "manufacturer": "Arcadyan Corporation",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "64:cc:22:a6:0f:02"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "a36dcb6704d6661388f02ccd94494fe0",
+      "identifiers": [],
+      "disabled": true,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Suszarka Siemens",
+      "category": "network_client",
+      "area": "Toaleta pralka",
+      "manufacturer": "BSH Hausgeräte GmbH",
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [
+        "68:a4:0e:4e:aa:77"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "4efecf9c7c4f4e3803d2477c4333abd5",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "Bramka UniFi",
+      "category": "network_infrastructure",
+      "area": "Sieć",
+      "manufacturer": "Ubiquiti Networks",
+      "model": "UDMA67A",
+      "model_id": null,
+      "serial_number": "942A6FF0311D",
+      "production_date": null,
+      "hardware_version": "16",
+      "software_version": "6.0.19.36569",
+      "mac_addresses": [
+        "94:2a:6f:f0:31:1d"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "b321166406b73c2159eff8a7730130c1",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego.",
+        "Kontroler UniFi podaje jako numer seryjny adres MAC bez dwukropków. Kod daty produkcji z naklejki nie jest w tym polu."
+      ],
+      "unifi_shortname": "UDR7",
+      "unifi_type": "udm",
+      "ip": "46.205.246.147",
+      "unifi_display_name": "Kopernika"
+    },
+    {
+      "name": "Switch salon",
+      "category": "network_infrastructure",
+      "area": "Sieć",
+      "manufacturer": "Ubiquiti Networks",
+      "model": "USMINI",
+      "model_id": null,
+      "serial_number": "7483C20C1DD2",
+      "production_date": null,
+      "hardware_version": "10",
+      "software_version": "2.1.6.762",
+      "mac_addresses": [
+        "74:83:c2:0c:1d:d2"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "5dd72008e2eab6e3fdab71fdacbf254d",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego.",
+        "Kontroler UniFi podaje jako numer seryjny adres MAC bez dwukropków. Kod daty produkcji z naklejki nie jest w tym polu."
+      ],
+      "unifi_shortname": "USMINI",
+      "unifi_type": "usw",
+      "ip": "192.168.10.62",
+      "unifi_display_name": "Switch salon"
+    },
+    {
+      "name": "Sypialnia AP",
+      "category": "network_infrastructure",
+      "area": "Sieć",
+      "manufacturer": "Ubiquiti Networks",
+      "model": "UAPA693",
+      "model_id": null,
+      "serial_number": "1C0B8BC2B508",
+      "production_date": null,
+      "hardware_version": "11",
+      "software_version": "8.8.16.20189",
+      "mac_addresses": [
+        "1c:0b:8b:c2:b5:08"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "a793720c70f255205d7a20fadf48c3af",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego.",
+        "Kontroler UniFi podaje jako numer seryjny adres MAC bez dwukropków. Kod daty produkcji z naklejki nie jest w tym polu."
+      ],
+      "unifi_shortname": "G7LT",
+      "unifi_type": "uap",
+      "ip": "192.168.10.68",
+      "unifi_display_name": "Sypialnia AP"
+    },
+    {
+      "name": "Sypialnia biurko",
+      "category": "network_infrastructure",
+      "area": "Sieć",
+      "manufacturer": "Ubiquiti Networks",
+      "model": "US8P60",
+      "model_id": null,
+      "serial_number": "74ACB95902C8",
+      "production_date": null,
+      "hardware_version": "10",
+      "software_version": "7.6.11.17272",
+      "mac_addresses": [
+        "74:ac:b9:59:02:c8"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "7e094129bb1f87cd024b8b08ed051ca3",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego.",
+        "Kontroler UniFi podaje jako numer seryjny adres MAC bez dwukropków. Kod daty produkcji z naklejki nie jest w tym polu."
+      ],
+      "unifi_shortname": "US8P60",
+      "unifi_type": "usw",
+      "ip": "192.168.10.130",
+      "unifi_display_name": "Sypialnia biurko"
+    },
+    {
+      "name": "Sypialnia za komodą",
+      "category": "network_infrastructure",
+      "area": "Sieć",
+      "manufacturer": "Ubiquiti Networks",
+      "model": "USMINI",
+      "model_id": null,
+      "serial_number": "6C63F8759859",
+      "production_date": null,
+      "hardware_version": "13",
+      "software_version": "2.1.6.762",
+      "mac_addresses": [
+        "6c:63:f8:75:98:59"
+      ],
+      "zigbee_ieee": null,
+      "integration": "unifi",
+      "ha_device_id": "eed54dac0ae634b3b883d3a8ebb68eed",
+      "identifiers": [],
+      "disabled": false,
+      "notes": [
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego.",
+        "Kontroler UniFi podaje jako numer seryjny adres MAC bez dwukropków. Kod daty produkcji z naklejki nie jest w tym polu."
+      ],
+      "unifi_shortname": "USMINI",
+      "unifi_type": "usw",
+      "ip": "192.168.10.116",
+      "unifi_display_name": "Sypialnia za komoda"
+    },
+    {
+      "name": "J65036821 491E",
+      "category": "other",
+      "area": null,
+      "manufacturer": null,
+      "model": null,
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": null,
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "ibeacon",
+      "ha_device_id": "72dbf64a1426f50ea0b76912f59bbe25",
+      "identifiers": [
+        [
+          "ibeacon",
+          "d9b9ec1f-3925-43d0-80a9-1e4990f2eee9_258_772_E9:EE:F2:90:49:1E"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "MC363",
+      "category": "other",
+      "area": "Sypialnia",
+      "manufacturer": "OKI DATA CORP",
+      "model": "MC363",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "A07.26_0_4",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "ipp",
+      "ha_device_id": "78b4e22ca35788ccfc4c599b36afd84b",
+      "identifiers": [
+        [
+          "ipp",
+          "65430171-b2a7-473c-9f83-a266dd20efb6"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "SM-S901B",
+      "category": "personal_device",
+      "area": null,
+      "manufacturer": "samsung",
+      "model": "SM-S901B",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "36",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "mobile_app",
+      "ha_device_id": "af7f5c4b80e1d6289ffc158b1f260fb9",
+      "identifiers": [
+        [
+          "mobile_app",
+          "cd8b253b69a92c95"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "SM-S938B",
+      "category": "personal_device",
+      "area": null,
+      "manufacturer": "samsung",
+      "model": "SM-S938B",
+      "model_id": null,
+      "serial_number": null,
+      "production_date": null,
+      "hardware_version": null,
+      "software_version": "37",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "mobile_app",
+      "ha_device_id": "3ba10a82597bef94ba0e663a1077c99f",
+      "identifiers": [
+        [
+          "mobile_app",
+          "8c2ada68d58b0b0a"
+        ]
+      ],
+      "disabled": false,
+      "notes": [
+        "Numer seryjny nie był dostępny w odczytanych źródłach.",
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+      ]
+    },
+    {
+      "name": "TesEla",
+      "category": "personal_device",
+      "area": "Garaż",
+      "manufacturer": "Tesla",
+      "model": "Model 3",
+      "model_id": null,
+      "serial_number": "LRW3E7EJ7TC673036",
+      "production_date": {
+        "value": "2026",
+        "precision": "model_year",
+        "source": "decoded_from_vin_position_10"
+      },
+      "hardware_version": "TeslaAP4",
+      "software_version": "2026.44.25.4",
+      "mac_addresses": [],
+      "zigbee_ieee": null,
+      "integration": "tessie",
+      "ha_device_id": "39291cb6b7acfb4b78d212edbd061ce6",
+      "identifiers": [
+        [
+          "tessie",
+          "LRW3E7EJ7TC673036"
+        ]
+      ],
+      "disabled": false,
+      "notes": []
+    }
+  ],
+  "network_clients_from_unifi": [
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "22:f3:4d:73:f9:0c",
+      "ip": null,
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-10-01T21:26:17+02:00",
+      "last_seen": "2026-10-01T21:33:58+02:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "30:83:d2:4b:1f:19",
+      "ip": "192.168.10.12",
+      "fixed_ip": null,
+      "manufacturer_oui": "Motorola Mobility LLC, a Lenovo Company",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2023-08-23T22:05:48+02:00",
+      "last_seen": "2026-10-19T02:59:35+02:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "3a:f1:20:f2:04:7f",
+      "ip": null,
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-10-30T12:01:52+01:00",
+      "last_seen": "2026-10-30T12:15:16+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "3e:b4:95:9d:f2:75",
+      "ip": "192.168.10.158",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-10-31T20:48:34+01:00",
+      "last_seen": "2026-11-01T00:20:33+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "52:df:76:88:d7:d8",
+      "ip": "192.168.10.153",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-12-25T22:06:46+01:00",
+      "last_seen": "2026-12-25T22:36:22+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "54:ef:44:36:80:e7",
+      "ip": "192.168.12.53",
+      "fixed_ip": null,
+      "manufacturer_oui": "Lumi United Technology Co., Ltd",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2025-11-07T14:02:33+01:00",
+      "last_seen": "2026-12-26T17:15:15+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "60:f2:42:3c:01:00",
+      "ip": null,
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-11-30T20:48:46+01:00",
+      "last_seen": "2026-11-30T20:53:48+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "70:26:05:4e:f9:31",
+      "ip": "192.168.10.177",
+      "fixed_ip": null,
+      "manufacturer_oui": "SONY Visual Products Inc.",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2021-11-30T12:25:05+01:00",
+      "last_seen": "2026-12-26T16:10:42+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "70:51:d0:ae:00:00",
+      "ip": null,
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-12-20T20:43:30+01:00",
+      "last_seen": "2026-12-20T20:49:48+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "72:b6:d6:ff:ae:be",
+      "ip": "192.168.10.12",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-09-30T18:11:01+02:00",
+      "last_seen": "2026-10-03T14:04:45+02:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "9a:68:60:ff:22:db",
+      "ip": "192.168.10.205",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-10-31T19:47:45+01:00",
+      "last_seen": "2026-11-08T00:58:06+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "9a:d3:89:06:e1:1b",
+      "ip": null,
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-11-12T09:55:41+01:00",
+      "last_seen": "2026-11-12T10:02:59+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "9e:25:49:32:4e:72",
+      "ip": "192.168.10.239",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-12-25T22:07:16+01:00",
+      "last_seen": "2026-12-25T22:08:56+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "a2:c8:72:c0:4c:d5",
+      "ip": null,
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-11-11T11:48:44+01:00",
+      "last_seen": "2026-11-11T11:55:56+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "be:57:29:69:9a:9e",
+      "ip": "192.168.10.44",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-10-31T21:40:25+01:00",
+      "last_seen": "2026-11-01T00:06:30+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "c6:d0:bc:97:f7:a3",
+      "ip": null,
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-12-03T12:20:37+01:00",
+      "last_seen": "2026-12-03T12:25:32+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "de:a7:24:6d:8d:4b",
+      "ip": null,
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-11-12T10:07:25+01:00",
+      "last_seen": "2026-11-12T10:13:17+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": null,
+      "hostname": null,
+      "mac": "f0:2f:1b:4e:42:77",
+      "ip": null,
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-11-04T16:23:47+01:00",
+      "last_seen": "2026-11-04T16:28:02+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "AP",
+      "hostname": "AP",
+      "mac": "00:d8:61:bd:55:61",
+      "ip": "192.168.10.182",
+      "fixed_ip": "192.168.10.182",
+      "manufacturer_oui": "Micro-Star INTL CO., LTD.",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2020-04-20T22:24:18+02:00",
+      "last_seen": "2026-12-26T15:19:40+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "AP",
+      "hostname": "AP",
+      "mac": "40:74:e0:d7:a1:f4",
+      "ip": "192.168.10.35",
+      "fixed_ip": null,
+      "manufacturer_oui": "Intel Corporate",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-09-27T19:39:49+02:00",
+      "last_seen": "2026-09-27T19:43:13+02:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Amplituner  Salon",
+      "hostname": null,
+      "mac": "bc:30:d9:66:f0:34",
+      "ip": "192.168.10.91",
+      "fixed_ip": null,
+      "manufacturer_oui": "Arcadyan",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2020-04-20T21:54:56+02:00",
+      "last_seen": "2026-12-04T17:45:43+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Canon MG7550",
+      "hostname": null,
+      "mac": "d8:49:2f:cd:6c:22",
+      "ip": "",
+      "fixed_ip": "",
+      "manufacturer_oui": "Canon",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2020-12-13T18:23:13+01:00",
+      "last_seen": "2021-04-11T19:23:08+02:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Canon Sypialnia",
+      "hostname": null,
+      "mac": "f4:81:39:d4:29:0c",
+      "ip": "192.168.1.237",
+      "fixed_ip": "",
+      "manufacturer_oui": "Canon",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2021-04-11T19:24:22+02:00",
+      "last_seen": "2024-01-10T10:11:40+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "DESKTOP-NJSPK93",
+      "hostname": "DESKTOP-NJSPK93",
+      "mac": "04:7c:16:c4:1a:ee",
+      "ip": "192.168.10.51",
+      "fixed_ip": null,
+      "manufacturer_oui": "Micro-Star INTL CO., LTD.",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-10-16T14:44:08+02:00",
+      "last_seen": "2026-10-16T21:10:16+02:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Delta 3 Plus",
+      "hostname": "ecoflow",
+      "mac": "98:a3:16:7e:b1:e8",
+      "ip": "192.168.12.43",
+      "fixed_ip": "192.168.12.43",
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-04-21T22:03:16+02:00",
+      "last_seen": "2026-12-26T15:11:25+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Drukarka",
+      "hostname": "wlan0",
+      "mac": "a0:92:08:7e:74:2b",
+      "ip": "192.168.12.60",
+      "fixed_ip": "192.168.12.60",
+      "manufacturer_oui": "Tuya Smart Inc.",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-01-27T09:33:26+01:00",
+      "last_seen": "2026-12-24T13:41:45+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Duza-sypialnia",
+      "hostname": "Duza-sypialnia",
+      "mac": "7a:1c:cb:85:36:7d",
+      "ip": "192.168.10.190",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2025-03-01T17:25:13+01:00",
+      "last_seen": "2026-11-11T22:39:52+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "EP",
+      "hostname": "EP",
+      "mac": "2c:8d:b1:ee:80:b3",
+      "ip": "fdc6:dabc:4fc4:667b:7d0f:2086:77c7:7a60",
+      "fixed_ip": null,
+      "manufacturer_oui": "Intel Corporate",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-09-19T12:29:31+02:00",
+      "last_seen": "2026-12-25T13:41:52+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Galaxy-A55-5G",
+      "hostname": "Galaxy-A55-5G",
+      "mac": "02:b5:74:30:4a:0c",
+      "ip": "192.168.10.214",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-07-10T16:51:00+02:00",
+      "last_seen": "2026-10-30T16:47:13+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Galaxy-S25-Ultra",
+      "hostname": "Galaxy-S25-Ultra",
+      "mac": "7a:dd:c3:91:dc:67",
+      "ip": "192.168.10.233",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-11-04T21:46:35+01:00",
+      "last_seen": "2026-12-26T03:21:02+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Galaxy-S25-Ultra",
+      "hostname": "Galaxy-S25-Ultra",
+      "mac": "7e:8b:1d:53:ea:b3",
+      "ip": "192.168.10.231",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-09-04T21:12:51+02:00",
+      "last_seen": "2026-11-04T20:15:59+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Galaxy-S25-Ultra",
+      "hostname": "Galaxy-S25-Ultra",
+      "mac": "d2:d2:a1:fa:02:5b",
+      "ip": "192.168.12.35",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-09-26T23:45:22+02:00",
+      "last_seen": "2026-12-25T19:30:28+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Głośnik Sypialnia",
+      "hostname": null,
+      "mac": "64:cc:22:a6:0f:02",
+      "ip": "192.168.10.115",
+      "fixed_ip": "192.168.10.115",
+      "manufacturer_oui": "Arcadyan Corporation",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-11-06T09:30:31+01:00",
+      "last_seen": "2026-12-26T15:10:01+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Głośnik kuchnia",
+      "hostname": null,
+      "mac": "64:cc:22:a6:0d:cb",
+      "ip": "192.168.10.43",
+      "fixed_ip": "",
+      "manufacturer_oui": "Arcadyan",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2020-04-20T21:12:24+02:00",
+      "last_seen": "2026-11-24T13:23:09+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Głośnik sypialnia",
+      "hostname": null,
+      "mac": "64:cc:22:a6:0f:03",
+      "ip": "192.168.10.67",
+      "fixed_ip": null,
+      "manufacturer_oui": "Arcadyan",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2020-04-20T21:12:24+02:00",
+      "last_seen": "2026-11-06T10:53:51+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "HUAWEI P20 Pro Maciej",
+      "hostname": "HUAWEI_P20_Pro-ee8d422e0c",
+      "mac": "3c:cd:5d:7c:d9:35",
+      "ip": "192.168.10.59",
+      "fixed_ip": null,
+      "manufacturer_oui": "Huawei Technologies Co.,Ltd",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2020-04-20T21:16:01+02:00",
+      "last_seen": "2026-12-26T10:40:56+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Honor  Miłosz",
+      "hostname": "Honor_Play-8f4c6e955d5a2c",
+      "mac": "74:c1:4f:af:23:4f",
+      "ip": "192.168.10.161",
+      "fixed_ip": null,
+      "manufacturer_oui": "HuaweiTe",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2020-04-20T21:18:41+02:00",
+      "last_seen": "2026-04-02T12:53:26+02:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Kamera salon",
+      "hostname": "chuangmi_camera_ipc019",
+      "mac": "78:8b:2a:a9:66:bb",
+      "ip": "192.168.10.96",
+      "fixed_ip": null,
+      "manufacturer_oui": "ZhenShiI",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2020-12-24T20:52:04+01:00",
+      "last_seen": "2026-11-25T16:51:48+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Klarta 4",
+      "hostname": null,
+      "mac": "fc:3c:d7:cb:c3:d9",
+      "ip": "192.168.12.61",
+      "fixed_ip": "192.168.12.61",
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-04-08T13:23:16+02:00",
+      "last_seen": "2026-11-10T22:00:06+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Licznik 3 fazy",
+      "hostname": "lwip0",
+      "mac": "20:f1:b2:c3:20:8b",
+      "ip": "192.168.12.9",
+      "fixed_ip": "192.168.12.9",
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-04-14T13:12:33+02:00",
+      "last_seen": "2026-12-21T14:35:41+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "M5 bluetooth-proxy",
+      "hostname": "m5-btproxy",
+      "mac": "c8:85:41:45:a9:ac",
+      "ip": "192.168.10.66",
+      "fixed_ip": "192.168.10.66",
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-10-27T12:14:55+01:00",
+      "last_seen": "2026-12-25T22:15:33+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "MBI-302355",
+      "hostname": "MBI-302355",
+      "mac": "10:91:d1:0c:26:50",
+      "ip": "192.168.10.75",
+      "fixed_ip": "192.168.10.75",
+      "manufacturer_oui": "Intel Corporate",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2025-09-22T10:58:59+02:00",
+      "last_seen": "2026-12-23T19:19:09+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "MBI-302355",
+      "hostname": "MBI-302355",
+      "mac": "28:00:af:d2:09:6a",
+      "ip": "192.168.10.60",
+      "fixed_ip": "192.168.10.60",
+      "manufacturer_oui": "Dell Inc.",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-10-27T10:00:40+01:00",
+      "last_seen": "2026-11-19T15:38:03+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "MC363",
+      "hostname": "MC363-5167D7",
+      "mac": "00:25:36:51:67:d7",
+      "ip": "192.168.10.140",
+      "fixed_ip": "",
+      "manufacturer_oui": "Oki Electric Industry Co., Ltd.",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2024-05-24T14:00:19+02:00",
+      "last_seen": "2026-12-26T16:10:42+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "MI",
+      "hostname": "MI",
+      "mac": "70:9c:d1:0c:f6:5c",
+      "ip": "192.168.10.76",
+      "fixed_ip": null,
+      "manufacturer_oui": "Intel Corporate",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2021-09-02T16:34:56+02:00",
+      "last_seen": "2026-12-26T15:09:29+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "MI",
+      "hostname": "DESKTOP-MASVUAH",
+      "mac": "a4:34:d9:51:c3:72",
+      "ip": "192.168.1.142",
+      "fixed_ip": "192.168.1.142",
+      "manufacturer_oui": "IntelCor",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2020-04-21T08:23:23+02:00",
+      "last_seen": "2022-01-15T00:11:31+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Maciek komputer",
+      "hostname": "Neo",
+      "mac": "a4:34:d9:5d:d4:82",
+      "ip": "192.168.10.25",
+      "fixed_ip": null,
+      "manufacturer_oui": "IntelCor",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2020-04-20T21:12:24+02:00",
+      "last_seen": "2026-12-14T10:38:24+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Mini",
+      "hostname": "Mini",
+      "mac": "04:7b:cb:b7:3f:8e",
+      "ip": "192.168.10.134",
+      "fixed_ip": null,
+      "manufacturer_oui": "Universal Global Scientific Industrial Co., Ltd.",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-09-18T13:50:22+02:00",
+      "last_seen": "2026-12-25T08:37:41+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "NEO5800X",
+      "hostname": "NEO5800X",
+      "mac": "dc:1b:a1:37:b6:49",
+      "ip": "192.168.10.51",
+      "fixed_ip": null,
+      "manufacturer_oui": "Intel Corporate",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2025-10-14T18:52:28+02:00",
+      "last_seen": "2026-12-26T02:28:34+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Nokia  Eli",
+      "hostname": null,
+      "mac": "ac:57:75:38:7b:61",
+      "ip": "192.168.1.16",
+      "fixed_ip": "192.168.1.16",
+      "manufacturer_oui": "HmdGloba",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2020-04-20T21:12:24+02:00",
+      "last_seen": "2022-11-12T10:20:47+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Oki MC363",
+      "hostname": null,
+      "mac": "b8:b7:f1:08:b7:43",
+      "ip": "192.168.1.136",
+      "fixed_ip": "",
+      "manufacturer_oui": "WistronN",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2020-04-20T21:12:24+02:00",
+      "last_seen": "2026-12-26T09:34:36+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Onyx Boox Nova 3",
+      "hostname": null,
+      "mac": "00:0a:f5:cf:52:2c",
+      "ip": "192.168.10.178",
+      "fixed_ip": null,
+      "manufacturer_oui": "AirgoNet",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2020-10-14T09:44:40+02:00",
+      "last_seen": "2026-12-25T16:05:46+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Poco f4",
+      "hostname": "M2012K11AG",
+      "mac": "88:46:04:52:89:e2",
+      "ip": null,
+      "fixed_ip": null,
+      "manufacturer_oui": "Xiaomi Communications Co Ltd",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2021-05-19T14:08:02+02:00",
+      "last_seen": "2022-04-09T22:41:17+02:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Podgrzewacz",
+      "hostname": "wlan0",
+      "mac": "a0:92:08:7e:a2:2e",
+      "ip": "192.168.12.8",
+      "fixed_ip": "192.168.12.8",
+      "manufacturer_oui": "Tuya Smart Inc.",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-01-26T17:15:15+01:00",
+      "last_seen": "2026-10-28T17:40:33+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Proxmox HP",
+      "hostname": null,
+      "mac": "e8:d8:d1:45:26:c8",
+      "ip": "192.168.10.49",
+      "fixed_ip": "192.168.10.49",
+      "manufacturer_oui": "HP Inc.",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-12-14T12:07:22+01:00",
+      "last_seen": "2026-12-26T15:06:53+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Redmi5 Maciej",
+      "hostname": "Redmi5-Redmi",
+      "mac": "20:47:da:0e:47:65",
+      "ip": null,
+      "fixed_ip": null,
+      "manufacturer_oui": "XiaomiCo",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2020-04-20T21:12:38+02:00",
+      "last_seen": "2021-05-20T22:51:18+02:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "SIEMENS-WT47XKH0PL-68A40E4EAA77",
+      "hostname": "SIEMENS-WT47XKH0PL-68A40E4EAA77",
+      "mac": "68:a4:0e:4e:aa:77",
+      "ip": "192.168.12.3",
+      "fixed_ip": null,
+      "manufacturer_oui": "BSH Hausgeräte GmbH",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-09-27T12:21:51+02:00",
+      "last_seen": "2026-12-24T16:18:03+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "SLZB-MR3U",
+      "hostname": "SLZB-MR3U",
+      "mac": "72:af:09:bd:d6:e4",
+      "ip": "192.168.10.63",
+      "fixed_ip": "192.168.12.5",
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-12-01T22:09:52+01:00",
+      "last_seen": "2026-12-26T10:43:08+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Samsung-Oven",
+      "hostname": "Samsung-Oven",
+      "mac": "40:ca:63:54:16:44",
+      "ip": "192.168.12.32",
+      "fixed_ip": null,
+      "manufacturer_oui": "Seongji Industry Company",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2022-12-03T11:08:06+01:00",
+      "last_seen": "2026-11-01T04:45:10+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Steam Link",
+      "hostname": null,
+      "mac": "00:bb:3a:ad:77:2f",
+      "ip": "192.168.10.49",
+      "fixed_ip": null,
+      "manufacturer_oui": "AmazonTe",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2020-08-15T20:52:19+02:00",
+      "last_seen": "2025-10-30T08:07:50+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "TV salon",
+      "hostname": "android-7d0de34aca8e61b4",
+      "mac": "10:4f:a8:b4:ce:45",
+      "ip": "192.168.10.88",
+      "fixed_ip": null,
+      "manufacturer_oui": "Sony",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2020-04-20T23:10:53+02:00",
+      "last_seen": "2026-12-26T11:39:34+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "TV sypialnia",
+      "hostname": null,
+      "mac": "e0:37:bf:04:26:89",
+      "ip": "192.168.1.145",
+      "fixed_ip": "192.168.1.145",
+      "manufacturer_oui": "WistronN",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2020-04-21T12:13:56+02:00",
+      "last_seen": "2021-11-30T12:24:37+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Tesla",
+      "hostname": "tesla",
+      "mac": "0c:29:8f:8e:48:49",
+      "ip": "192.168.10.183",
+      "fixed_ip": "192.168.10.183",
+      "manufacturer_oui": "Tesla,Inc.",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2025-12-08T08:45:40+01:00",
+      "last_seen": "2026-12-26T10:28:22+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Tuja P3",
+      "hostname": "ESP_80A704",
+      "mac": "ec:94:cb:80:a7:04",
+      "ip": "192.168.12.14",
+      "fixed_ip": "192.168.12.14",
+      "manufacturer_oui": "Espressif Inc.",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-11-12T10:06:20+01:00",
+      "last_seen": "2026-11-12T13:24:50+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Tuya P1",
+      "hostname": "ESP_803FBD",
+      "mac": "ec:94:cb:80:3f:bd",
+      "ip": "192.168.12.20",
+      "fixed_ip": "192.168.12.20",
+      "manufacturer_oui": "Espressif Inc.",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-11-11T12:21:00+01:00",
+      "last_seen": "2026-11-29T11:50:29+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Tuya P2",
+      "hostname": "ESP_806F06",
+      "mac": "ec:94:cb:80:6f:06",
+      "ip": "192.168.12.13",
+      "fixed_ip": "192.168.12.13",
+      "manufacturer_oui": "Espressif Inc.",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-11-12T09:55:11+01:00",
+      "last_seen": "2026-11-12T13:24:50+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Urzadzenie-S22-uzytkownika-Ela",
+      "hostname": "Urzadzenie-S22-uzytkownika-Ela",
+      "mac": "e2:d3:d3:a9:b3:94",
+      "ip": "192.168.10.133",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-10-20T09:46:16+02:00",
+      "last_seen": "2026-12-25T17:46:16+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "WILC",
+      "hostname": "WILC",
+      "mac": "b4:c2:6a:25:35:94",
+      "ip": "192.168.10.193",
+      "fixed_ip": null,
+      "manufacturer_oui": "Garmin International",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2021-07-07T20:43:50+02:00",
+      "last_seen": "2026-12-20T23:35:09+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Włącznik biurko",
+      "hostname": "wlan0",
+      "mac": "00:33:7a:8e:64:4a",
+      "ip": "192.168.12.11",
+      "fixed_ip": "192.168.12.11",
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-10-11T18:56:05+02:00",
+      "last_seen": "2026-11-09T17:00:08+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Xiaomi-TV-Box",
+      "hostname": "Xiaomi-TV-Box",
+      "mac": "9c:9d:07:8d:c0:e8",
+      "ip": "192.168.10.236",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-11-12T14:26:01+01:00",
+      "last_seen": "2026-12-26T15:06:53+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "ZAFIRA",
+      "hostname": "ZAFIRA",
+      "mac": "58:82:a8:56:8f:bc",
+      "ip": "192.168.10.11",
+      "fixed_ip": null,
+      "manufacturer_oui": "Microsoft",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-08-14T18:07:20+02:00",
+      "last_seen": "2026-12-26T16:10:42+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "Ziuta216ds",
+      "hostname": null,
+      "mac": "00:11:32:55:31:52",
+      "ip": "192.168.10.120",
+      "fixed_ip": "192.168.10.120",
+      "manufacturer_oui": "Synology Incorporated",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2020-04-20T22:24:22+02:00",
+      "last_seen": "2026-12-04T16:25:56+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "adguard",
+      "hostname": "adguard",
+      "mac": "bc:24:11:e5:30:1c",
+      "ip": "192.168.10.127",
+      "fixed_ip": "192.168.10.127",
+      "manufacturer_oui": "Proxmox Server Solutions GmbH",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-12-24T00:32:49+01:00",
+      "last_seen": "2026-12-26T15:06:53+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "android-7d0de34aca8e61b4",
+      "hostname": "android-7d0de34aca8e61b4",
+      "mac": "40:49:0f:b8:aa:0f",
+      "ip": "192.168.10.243",
+      "fixed_ip": null,
+      "manufacturer_oui": "Hon Hai Precision Ind. Co.,Ltd.",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-03-18T17:25:09+01:00",
+      "last_seen": "2026-12-24T01:59:52+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "apolubiec-A520I-AC",
+      "hostname": "apolubiec-A520I-AC",
+      "mac": "30:56:0f:44:d6:c9",
+      "ip": "192.168.10.50",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-11-28T11:55:24+01:00",
+      "last_seen": "2026-11-29T22:10:28+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "apolubiec-A520I-AC",
+      "hostname": "apolubiec-A520I-AC",
+      "mac": "50:bb:b5:43:db:05",
+      "ip": "192.168.10.237",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-11-28T11:55:21+01:00",
+      "last_seen": "2026-11-29T22:05:06+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "glkvm",
+      "hostname": "glkvm",
+      "mac": "94:83:c4:c2:9d:84",
+      "ip": "192.168.10.61",
+      "fixed_ip": "192.168.10.61",
+      "manufacturer_oui": "GL Technologies (Hong Kong) Limited",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-10-30T13:21:26+01:00",
+      "last_seen": "2026-12-16T21:16:45+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "glkvm",
+      "hostname": "glkvm",
+      "mac": "94:83:c4:d3:ea:a9",
+      "ip": "192.168.10.129",
+      "fixed_ip": "192.168.10.129",
+      "manufacturer_oui": "GL Technologies (Hong Kong) Limited",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-08-25T17:56:13+02:00",
+      "last_seen": "2026-12-25T14:17:38+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "glkvm",
+      "hostname": "glkvm",
+      "mac": "94:83:c4:d3:ea:aa",
+      "ip": "192.168.10.131",
+      "fixed_ip": null,
+      "manufacturer_oui": "GL Technologies (Hong Kong) Limited",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-08-25T18:14:14+02:00",
+      "last_seen": "2026-11-13T08:36:00+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "gxbox",
+      "hostname": "gxbox",
+      "mac": "32:11:47:0c:a2:69",
+      "ip": "192.168.10.149",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-10-25T09:22:25+01:00",
+      "last_seen": "2026-10-26T13:42:25+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "home-assistant-zwa-2-0e62b6",
+      "hostname": "home-assistant-zwa-2-0e62b6",
+      "mac": "20:f8:3b:0e:62:b6",
+      "ip": "192.168.10.191",
+      "fixed_ip": "192.168.10.191",
+      "manufacturer_oui": "Nabu Casa, Inc.",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-10-20T23:48:05+02:00",
+      "last_seen": "2026-12-26T10:41:00+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "homeassistant",
+      "hostname": "homeassistant",
+      "mac": "02:70:e4:1e:a6:68",
+      "ip": "192.168.10.240",
+      "fixed_ip": "192.168.10.240",
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2026-12-14T19:27:10+01:00",
+      "last_seen": "2026-12-26T15:06:53+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "iPhone",
+      "hostname": "iPhone",
+      "mac": "0e:fe:ef:28:61:3e",
+      "ip": "192.168.10.25",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-08-13T14:31:25+02:00",
+      "last_seen": "2026-12-26T11:28:32+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "iPhone",
+      "hostname": "iPhone",
+      "mac": "16:96:f8:7f:b5:32",
+      "ip": "192.168.10.232",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-08-10T12:49:19+02:00",
+      "last_seen": "2026-12-26T15:10:01+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "iPhone",
+      "hostname": "iPhone",
+      "mac": "92:be:2e:40:59:60",
+      "ip": "192.168.10.137",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-10-16T15:38:19+02:00",
+      "last_seen": "2026-10-31T23:48:50+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "iPhone",
+      "hostname": "iPhone",
+      "mac": "f6:da:20:ec:28:6f",
+      "ip": "192.168.10.234",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-10-31T18:47:19+01:00",
+      "last_seen": "2026-11-01T01:36:49+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "lwip0",
+      "hostname": "lwip0",
+      "mac": "00:33:7a:1e:bb:29",
+      "ip": "192.168.10.94",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-11-17T11:06:05+01:00",
+      "last_seen": "2026-11-17T13:02:42+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "realme-Ela",
+      "hostname": "realme-Ela",
+      "mac": "b2:e6:36:9f:9a:38",
+      "ip": "192.168.10.47",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2024-09-12T09:34:50+02:00",
+      "last_seen": "2026-12-22T09:16:23+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "steamlink-6D52",
+      "hostname": "steamlink-6D52",
+      "mac": "e0:31:9e:35:bc:b3",
+      "ip": "192.168.10.185",
+      "fixed_ip": null,
+      "manufacturer_oui": "Valve Corporation",
+      "network": null,
+      "wired": true,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-08-14T15:39:16+02:00",
+      "last_seen": "2026-11-10T22:26:48+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "wlan0",
+      "hostname": "wlan0",
+      "mac": "00:33:7a:d2:1e:56",
+      "ip": "192.168.10.146",
+      "fixed_ip": null,
+      "manufacturer_oui": null,
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": false,
+      "first_seen": "2026-09-26T11:24:15+02:00",
+      "last_seen": "2026-10-11T18:57:17+02:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "yeelink-light-bslamp2_mibt7AEE",
+      "hostname": "yeelink-light-bslamp2_mibt7AEE",
+      "mac": "54:48:e6:76:7a:ee",
+      "ip": "192.168.12.7",
+      "fixed_ip": null,
+      "manufacturer_oui": "Beijing Xiaomi Mobile Software Co., Ltd",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2025-08-01T00:39:52+02:00",
+      "last_seen": "2026-11-10T22:00:45+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    },
+    {
+      "name": "yeelink-light-bslamp2_mibtC0B2",
+      "hostname": "yeelink-light-bslamp2_mibtC0B2",
+      "mac": "54:48:e6:75:c0:b2",
+      "ip": "192.168.12.10",
+      "fixed_ip": null,
+      "manufacturer_oui": "Beijing Xiaomi Mobile Software Co., Ltd",
+      "network": null,
+      "wired": false,
+      "guest": false,
+      "currently_online": true,
+      "first_seen": "2025-11-06T22:22:14+01:00",
+      "last_seen": "2026-11-10T22:00:45+01:00",
+      "serial_number": null,
+      "production_date": null,
+      "notes": [
+        "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+      ]
+    }
+  ],
+  "local_computer": {
+    "name": "AP",
+    "category": "computer",
+    "manufacturer": "Micro-Star International Co., Ltd.",
+    "model": "MPG X570 GAMING EDGE WIFI (MS-7C37)",
+    "system_model": "MS-7C37",
+    "serial_number": null,
+    "production_date": null,
+    "bios": {
+      "manufacturer": "American Megatrends International, LLC.",
+      "version": "1.S1",
+      "release_date": "2025-09-11",
+      "serial_number": null
+    },
+    "operating_system": {
+      "name": "Microsoft Windows 11 Pro",
+      "version": "10.0.26300",
+      "install_date": "2026-02-02"
+    },
+    "cpu": {
+      "name": "AMD Ryzen 9 5900X 12-Core Processor",
+      "processor_id": "178BFBFF00A20F10"
+    },
+    "memory": [
+      {
+        "part_number": "F4-3600C16-16GTZNC",
+        "capacity_gb": 16,
+        "speed_mts": 3600,
+        "serial_number": null
+      },
+      {
+        "part_number": "F4-3600C16-16GTZNC",
+        "capacity_gb": 16,
+        "speed_mts": 3600,
+        "serial_number": null
+      },
+      {
+        "part_number": "F4-3600C16-16GTZNC",
+        "capacity_gb": 16,
+        "speed_mts": 3600,
+        "serial_number": null
+      },
+      {
+        "part_number": "F4-3600C16-16GTZNC",
+        "capacity_gb": 16,
+        "speed_mts": 3600,
+        "serial_number": null
+      }
+    ],
+    "disks": [
+      {
+        "model": "Samsung SSD 980",
+        "serial_number": "S5GXNF0NC35856K",
+        "size_gb": 1000,
+        "via": "AMD-RAID"
+      },
+      {
+        "model": "Samsung SSD 970",
+        "serial_number": "S4J4NX0R844967Y",
+        "size_gb": 2000,
+        "via": "AMD-RAID"
+      },
+      {
+        "model": "AMD-RAID Array 1",
+        "serial_number": "0000a7a5c9dc7f8f",
+        "size_gb": 11001,
+        "via": "AMD-RAID"
+      }
+    ],
+    "network": [
+      {
+        "adapter": "Realtek PCIe GbE Family Controller",
+        "mac": "00:d8:61:bd:55:61",
+        "ipv4": "192.168.10.182"
+      }
+    ],
+    "notes": [
+      "Numer seryjny płyty i BIOS zwraca wartość OEM 'To be filled by O.E.M.', więc nie jest znany.",
+      "Data produkcji komputera nie była dostępna. Podana data BIOS to data wydania firmware, nie data produkcji.",
+      "Numery seryjne modułów RAM zwracają 00000000."
+    ]
+  },
+  "home_assistant_host": {
+    "name": "Home Assistant",
+    "category": "computer_or_network_appliance",
+    "ip": "192.168.10.240",
+    "mac_from_local_arp": "02:70:e4:1e:a6:68",
+    "platform": "Home Assistant OS 18.4 on KVM, board ova, x86_64",
+    "versions": {
+      "core": "2026.12.3",
+      "supervisor": "2026.12.4",
+      "os": "18.4",
+      "kernel": "6.18.58-haos"
+    },
+    "serial_number": null,
+    "production_date": null,
+    "notes": [
+      "To maszyna wirtualna. Numer seryjny hypervisora i data produkcji hosta fizycznego nie były dostępne z Home Assistant.",
+      "Adres MAC pochodzi z lokalnej tablicy ARP komputera AP."
+    ]
+  },
+  "home_assistant_apps": [
+    {
+      "name": "Matter Server",
+      "version": "9.4.0",
+      "state": "started"
+    },
+    {
+      "name": "Z-Wave JS UI",
+      "version": "7.10.0",
+      "state": "started"
+    },
+    {
+      "name": "Samba share",
+      "version": "12.11.0",
+      "state": "started"
+    },
+    {
+      "name": "Terminal & SSH",
+      "version": "10.6.0",
+      "state": "started"
+    },
+    {
+      "name": "File editor",
+      "version": "6.3.1",
+      "state": "started"
+    },
+    {
+      "name": "Music Assistant",
+      "version": "2.11.2",
+      "state": "started"
+    },
+    {
+      "name": "Audiobookshelf",
+      "version": "0.2.2",
+      "state": "started"
+    },
+    {
+      "name": "Calibre-Web",
+      "version": "0.1.0",
+      "state": "started"
+    },
+    {
+      "name": "ESPHome Device Builder",
+      "version": "2026.12.2",
+      "state": "error"
+    }
+  ]
+}

@@ -754,8 +754,9 @@ views:
             grid_options:
               columns: 3
               rows: 2
-            entity: switch.wlacznik_biurko
-            icon: mdi:desk-lamp
+            entity: switch.ladowarka_realme
+            name: Ładowarka Realme
+            icon: mdi:cellphone-charging
             vertical: true
             tap_action:
               action: toggle

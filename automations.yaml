@@ -419,3 +419,137 @@
       target:
         entity_id: switch.ecoflow_delta_3_plus_ac_enabled
   mode: single
+- id: '1798300954421'
+  alias: Odśwież stan świateł salon i kuchnia
+  description: Przełączniki w salonie i kuchni nie zawsze same zgłaszają stan po naciśnięciu
+    przycisku ściennego. Odświeżenie co 10 sekund aktualizuje ikony na planie.
+  triggers:
+  - trigger: time_pattern
+    seconds: /10
+  actions:
+  - action: zwave_js.refresh_value
+    target:
+      entity_id:
+      - switch.salon_wlacznik_salon
+      - switch.salon_wlacznik_salon_2
+      - switch.salon_wlacznik_salon_3
+      - switch.kuchnia_swiatlo_kuchnia
+      - switch.kuchnia_swiatlo_kuchnia_2
+  mode: single
+- id: '1798375420453'
+  alias: Ładowanie Realme w taniej taryfie G12
+  description: Ładowarka telefonu Realme na przełączniku Ładowarka Realme. W godzinach
+    taniego prądu G12 PGE ładuje do 80% i wznawia dopiero po spadku do 75%. Poza tanimi
+    godzinami włącza się tylko przy 30% i ładuje do 40%, żeby bateria nie spadła poniżej
+    strefy. Tani prąd ma pierwszeństwo. Przy braku odczytu baterii ładowarka jest
+    wyłączana.
+  triggers:
+  - trigger: battery.level_changed
+    target:
+      entity_id: sensor.realne_gt_battery_level
+    options:
+      threshold:
+        type: any
+  - trigger: state
+    entity_id: sensor.cena_pradu_g12
+  - trigger: state
+    entity_id:
+    - sensor.realne_gt_battery_level
+    - sensor.cena_pradu_g12
+    to:
+    - unavailable
+    - unknown
+  - trigger: state
+    entity_id:
+    - sensor.realne_gt_battery_level
+    - sensor.cena_pradu_g12
+    from:
+    - unavailable
+    - unknown
+  - trigger: homeassistant
+    event: start
+  actions:
+  - if:
+    - condition: numeric_state
+      entity_id: sensor.realne_gt_battery_level
+      above: 79
+    then:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.realme_limit_80
+  - if:
+    - condition: numeric_state
+      entity_id: sensor.realne_gt_battery_level
+      below: 76
+    then:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.realme_limit_80
+  - choose:
+    - conditions:
+      - condition: not
+        conditions:
+        - condition: numeric_state
+          entity_id: sensor.realne_gt_battery_level
+          above: -1
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.ladowarka_realme
+    - conditions:
+      - condition: or
+        conditions:
+        - condition: numeric_state
+          entity_id: sensor.realne_gt_battery_level
+          above: 79
+        - condition: and
+          conditions:
+          - condition: state
+            entity_id: input_boolean.realme_limit_80
+            state: 'on'
+          - condition: numeric_state
+            entity_id: sensor.realne_gt_battery_level
+            above: 75
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.ladowarka_realme
+    - conditions:
+      - condition: numeric_state
+        entity_id: sensor.cena_pradu_g12
+        below: 0.9
+      - condition: numeric_state
+        entity_id: sensor.realne_gt_battery_level
+        below: 80
+      - condition: state
+        entity_id: input_boolean.realme_limit_80
+        state: 'off'
+      sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.ladowarka_realme
+    - conditions:
+      - condition: numeric_state
+        entity_id: sensor.realne_gt_battery_level
+        below: 31
+      sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.ladowarka_realme
+    - conditions:
+      - condition: state
+        entity_id: switch.ladowarka_realme
+        state: 'on'
+      - condition: numeric_state
+        entity_id: sensor.cena_pradu_g12
+        above: 0.9
+      - condition: numeric_state
+        entity_id: sensor.realne_gt_battery_level
+        below: 40
+      sequence:
+      - stop: Awaryjne ładowanie trwa do 40%
+    default:
+    - action: switch.turn_off
+      target:
+        entity_id: switch.ladowarka_realme
+  mode: restart
