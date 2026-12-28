@@ -1633,12 +1633,13 @@
       "category": "media",
       "area": "Salon",
       "manufacturer": "Sony",
-      "model": "BRAVIA 4K 2015",
-      "model_id": null,
+      "model": "KD-55XD8505",
+      "model_id": "BRAVIA 4K 2015",
       "serial_number": null,
       "production_date": null,
-      "hardware_version": null,
-      "software_version": null,
+      "hardware_version": "SVP-DTV15",
+      "software_version": "Android 7.0 (SDK 24), firmware 5.457",
+      "ip": "192.168.10.88",
       "mac_addresses": [],
       "zigbee_ieee": null,
       "integration": "cast",
@@ -1652,7 +1653,13 @@
       "disabled": false,
       "notes": [
         "Numer seryjny nie był dostępny w odczytanych źródłach.",
-        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego.",
+        "Platforma SVP4KDTV15_EU. Odczyt ADB 2026-12-28 po oficjalnej aktualizacji USB: PKG5.457.0193EUB, build SVP4KDTV15_EU-user 7.0 NRD91N.S44, poprawka zabezpieczeń 2019-08-05.",
+        "Oficjalny system kończy się na Androidzie 7. Zainstalowano oficjalne firmware 5.457 EUB. Nie flashować Oreo ani firmware społecznościowego.",
+        "Sony zostaje ekranem. Główne źródło to Xiaomi TV Box S 3. generacji, model MiTV-AFMU0, po HDMI. W aplikacjach wybierać HDR10, bo telewizor nie obsługuje Dolby Vision.",
+        "Debloat 2026-12-28 wg profilu CleanYourTV sony-kd-49x8307c: 45 pakietów wyłączonych przez pm disable-user (telemetria, rekomendacje, Discover, tryb sklepowy, pomoc, wyszukiwanie głosowe, YouView, push Sony, pomiar oglądalności, Backdrop, synchronizacja Google, pakiety b2b). Poza tym 2026-12-28 odinstalowano com.synology.dsphoto i com.synology.dsvideo, bo DSM 7.4 na NAS Ziuta nie ma już Photo Station ani Video Station, a Synology Photos na Android TV nie instaluje się na Androidzie 7; zdjęcia z NAS-a przez DLNA w aplikacji Album albo przesyłanie z telefonu. Reszty nie odinstalowano, kopia stanu w D:\\RPM\\TvChrome\\sony-debloat. Launchera z tego projektu nie da się zainstalować, bo wymaga Androida 8.",
+        "Celowo zostawione włączone, bo używa ich Home Assistant lub inne aplikacje Sony: mediashell (cast), dialservice, huey.dlna i sonyericsson.dlna (dlna_dmr), remotepairing (androidtv_remote), remoteaccess, magicpacketnotifyservice, interactivetvutil, duid.generator, tvx (HDMI i Live TV), odtwarzacze USB osat.*",
+        "Ekran główny 2026-12-28: launcher com.gathin.tvhome 3.8 zbudowany z oryginalnego repozytorium Gathin23/cleanyourtv z minSdk 24, desugaringiem java.time i osłonami wywołań API 26. Stockowy com.google.android.leanbacklauncher wyłączony dopiero po potwierdzeniu przejęcia Home. Powrót: pm enable com.google.android.leanbacklauncher. Źródła i APK w D:\\RPM\\TvChrome\\sony-launcher. Doinstalowano 2026-12-28 oficjalny APK Home Assistant Companion 2026.12.3-full z GitHuba (minSdk 24; sklep Play ukrywa aplikację na telewizorach, bo frontend słabo działa z pilotem), APK w D:\\RPM\\TvChrome\\sony-ha. Zajmuje 66 MB pamięci na ekranie powitalnym i zostaje w tle, na dysku 129 MB. Siatka: 6 kolumn, dock_row wyłączony, więc pierwszy rząd jest zwykłym rzędem bez ramki i dużej nazwy; pilotem można to zmienić w ustawieniach launchera pod przytrzymanym OK na pigułce Ustawienia. Własna zmiana w onTileVerticalKey: fokus zawija się na końcach rzędu i pod ostatnim rzędem wraca na górę kolumny, strzałka w górę z pierwszego rzędu nadal wychodzi do górnego paska. Dodatek pogodowy io.github.sumyabazar1.weather (CleanYourTV, Open-Meteo, bez konta) zbudowany tak samo z minSdk 24, ustawiony na Ząbki, prognoza 3 dni z wiatrem, polskie tłumaczenie i karta na pierwszym kafelku docku. Android 7 nie ma w magazynie zaufania certyfikatu ISRG Root X1, więc dodatek ma go w APK przez network_security_config wyłącznie dla domen open-meteo.com."
       ]
     },
     {
@@ -1660,12 +1667,13 @@
       "category": "media",
       "area": "Salon",
       "manufacturer": "Sony",
-      "model": "BRAVIA 4K 2015",
-      "model_id": null,
+      "model": "KD-55XD8505",
+      "model_id": "BRAVIA 4K 2015",
       "serial_number": null,
       "production_date": null,
-      "hardware_version": null,
-      "software_version": null,
+      "hardware_version": "SVP-DTV15",
+      "software_version": "Android 7.0 (SDK 24), firmware 5.457",
+      "ip": "192.168.10.88",
       "mac_addresses": [
         "40:49:0f:b8:aa:10"
       ],
@@ -1681,7 +1689,13 @@
       "disabled": false,
       "notes": [
         "Numer seryjny nie był dostępny w odczytanych źródłach.",
-        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego.",
+        "Platforma SVP4KDTV15_EU. Odczyt ADB 2026-12-28 po oficjalnej aktualizacji USB: PKG5.457.0193EUB, build SVP4KDTV15_EU-user 7.0 NRD91N.S44, poprawka zabezpieczeń 2019-08-05.",
+        "Oficjalny system kończy się na Androidzie 7. Zainstalowano oficjalne firmware 5.457 EUB. Nie flashować Oreo ani firmware społecznościowego.",
+        "Sony zostaje ekranem. Główne źródło to Xiaomi TV Box S 3. generacji, model MiTV-AFMU0, po HDMI. W aplikacjach wybierać HDR10, bo telewizor nie obsługuje Dolby Vision.",
+        "Debloat 2026-12-28 wg profilu CleanYourTV sony-kd-49x8307c: 45 pakietów wyłączonych przez pm disable-user (telemetria, rekomendacje, Discover, tryb sklepowy, pomoc, wyszukiwanie głosowe, YouView, push Sony, pomiar oglądalności, Backdrop, synchronizacja Google, pakiety b2b). Poza tym 2026-12-28 odinstalowano com.synology.dsphoto i com.synology.dsvideo, bo DSM 7.4 na NAS Ziuta nie ma już Photo Station ani Video Station, a Synology Photos na Android TV nie instaluje się na Androidzie 7; zdjęcia z NAS-a przez DLNA w aplikacji Album albo przesyłanie z telefonu. Reszty nie odinstalowano, kopia stanu w D:\\RPM\\TvChrome\\sony-debloat. Launchera z tego projektu nie da się zainstalować, bo wymaga Androida 8.",
+        "Celowo zostawione włączone, bo używa ich Home Assistant lub inne aplikacje Sony: mediashell (cast), dialservice, huey.dlna i sonyericsson.dlna (dlna_dmr), remotepairing (androidtv_remote), remoteaccess, magicpacketnotifyservice, interactivetvutil, duid.generator, tvx (HDMI i Live TV), odtwarzacze USB osat.*",
+        "Ekran główny 2026-12-28: launcher com.gathin.tvhome 3.8 zbudowany z oryginalnego repozytorium Gathin23/cleanyourtv z minSdk 24, desugaringiem java.time i osłonami wywołań API 26. Stockowy com.google.android.leanbacklauncher wyłączony dopiero po potwierdzeniu przejęcia Home. Powrót: pm enable com.google.android.leanbacklauncher. Źródła i APK w D:\\RPM\\TvChrome\\sony-launcher. Doinstalowano 2026-12-28 oficjalny APK Home Assistant Companion 2026.12.3-full z GitHuba (minSdk 24; sklep Play ukrywa aplikację na telewizorach, bo frontend słabo działa z pilotem), APK w D:\\RPM\\TvChrome\\sony-ha. Zajmuje 66 MB pamięci na ekranie powitalnym i zostaje w tle, na dysku 129 MB. Siatka: 6 kolumn, dock_row wyłączony, więc pierwszy rząd jest zwykłym rzędem bez ramki i dużej nazwy; pilotem można to zmienić w ustawieniach launchera pod przytrzymanym OK na pigułce Ustawienia. Własna zmiana w onTileVerticalKey: fokus zawija się na końcach rzędu i pod ostatnim rzędem wraca na górę kolumny, strzałka w górę z pierwszego rzędu nadal wychodzi do górnego paska. Dodatek pogodowy io.github.sumyabazar1.weather (CleanYourTV, Open-Meteo, bez konta) zbudowany tak samo z minSdk 24, ustawiony na Ząbki, prognoza 3 dni z wiatrem, polskie tłumaczenie i karta na pierwszym kafelku docku. Android 7 nie ma w magazynie zaufania certyfikatu ISRG Root X1, więc dodatek ma go w APK przez network_security_config wyłącznie dla domen open-meteo.com."
       ]
     },
     {
@@ -1689,12 +1703,13 @@
       "category": "media",
       "area": "Salon",
       "manufacturer": "Sony Corporation",
-      "model": "MediaRenderer",
-      "model_id": null,
+      "model": "KD-55XD8505",
+      "model_id": "MediaRenderer",
       "serial_number": null,
       "production_date": null,
-      "hardware_version": null,
-      "software_version": null,
+      "hardware_version": "SVP-DTV15",
+      "software_version": "Android 7.0 (SDK 24), firmware 5.457",
+      "ip": "192.168.10.88",
       "mac_addresses": [
         "10:4f:a8:b4:ce:45"
       ],
@@ -1705,7 +1720,13 @@
       "disabled": false,
       "notes": [
         "Numer seryjny nie był dostępny w odczytanych źródłach.",
-        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego.",
+        "Platforma SVP4KDTV15_EU. Odczyt ADB 2026-12-28 po oficjalnej aktualizacji USB: PKG5.457.0193EUB, build SVP4KDTV15_EU-user 7.0 NRD91N.S44, poprawka zabezpieczeń 2019-08-05.",
+        "Oficjalny system kończy się na Androidzie 7. Zainstalowano oficjalne firmware 5.457 EUB. Nie flashować Oreo ani firmware społecznościowego.",
+        "Sony zostaje ekranem. Główne źródło to Xiaomi TV Box S 3. generacji, model MiTV-AFMU0, po HDMI. W aplikacjach wybierać HDR10, bo telewizor nie obsługuje Dolby Vision.",
+        "Debloat 2026-12-28 wg profilu CleanYourTV sony-kd-49x8307c: 45 pakietów wyłączonych przez pm disable-user (telemetria, rekomendacje, Discover, tryb sklepowy, pomoc, wyszukiwanie głosowe, YouView, push Sony, pomiar oglądalności, Backdrop, synchronizacja Google, pakiety b2b). Poza tym 2026-12-28 odinstalowano com.synology.dsphoto i com.synology.dsvideo, bo DSM 7.4 na NAS Ziuta nie ma już Photo Station ani Video Station, a Synology Photos na Android TV nie instaluje się na Androidzie 7; zdjęcia z NAS-a przez DLNA w aplikacji Album albo przesyłanie z telefonu. Reszty nie odinstalowano, kopia stanu w D:\\RPM\\TvChrome\\sony-debloat. Launchera z tego projektu nie da się zainstalować, bo wymaga Androida 8.",
+        "Celowo zostawione włączone, bo używa ich Home Assistant lub inne aplikacje Sony: mediashell (cast), dialservice, huey.dlna i sonyericsson.dlna (dlna_dmr), remotepairing (androidtv_remote), remoteaccess, magicpacketnotifyservice, interactivetvutil, duid.generator, tvx (HDMI i Live TV), odtwarzacze USB osat.*",
+        "Ekran główny 2026-12-28: launcher com.gathin.tvhome 3.8 zbudowany z oryginalnego repozytorium Gathin23/cleanyourtv z minSdk 24, desugaringiem java.time i osłonami wywołań API 26. Stockowy com.google.android.leanbacklauncher wyłączony dopiero po potwierdzeniu przejęcia Home. Powrót: pm enable com.google.android.leanbacklauncher. Źródła i APK w D:\\RPM\\TvChrome\\sony-launcher. Doinstalowano 2026-12-28 oficjalny APK Home Assistant Companion 2026.12.3-full z GitHuba (minSdk 24; sklep Play ukrywa aplikację na telewizorach, bo frontend słabo działa z pilotem), APK w D:\\RPM\\TvChrome\\sony-ha. Zajmuje 66 MB pamięci na ekranie powitalnym i zostaje w tle, na dysku 129 MB. Siatka: 6 kolumn, dock_row wyłączony, więc pierwszy rząd jest zwykłym rzędem bez ramki i dużej nazwy; pilotem można to zmienić w ustawieniach launchera pod przytrzymanym OK na pigułce Ustawienia. Własna zmiana w onTileVerticalKey: fokus zawija się na końcach rzędu i pod ostatnim rzędem wraca na górę kolumny, strzałka w górę z pierwszego rzędu nadal wychodzi do górnego paska. Dodatek pogodowy io.github.sumyabazar1.weather (CleanYourTV, Open-Meteo, bez konta) zbudowany tak samo z minSdk 24, ustawiony na Ząbki, prognoza 3 dni z wiatrem, polskie tłumaczenie i karta na pierwszym kafelku docku. Android 7 nie ma w magazynie zaufania certyfikatu ISRG Root X1, więc dodatek ma go w APK przez network_security_config wyłącznie dla domen open-meteo.com."
       ]
     },
     {
@@ -4660,7 +4681,8 @@
       "production_date": null,
       "notes": [
         "UniFi nie udostępnia numeru seryjnego ani daty produkcji klienta sieciowego.",
-        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji."
+        "Data first_seen to pierwsze pojawienie się w kontrolerze, nie data produkcji.",
+        "Sony KD-55XD8505, BRAVIA 4K 2015. Odczyt ADB 2026-12-28: Android 7.0, SDK 24, firmware 5.457, PKG5.457.0193EUB, build SVP4KDTV15_EU-user 7.0 NRD91N.S44, poprawka zabezpieczeń 2019-08-05."
       ]
     },
     {
