@@ -27,3 +27,4 @@ __pycache__/
 ip_bans.yaml
 known_devices.yaml
 /custom_components/
+.cursor/
