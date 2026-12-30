@@ -16,25 +16,3 @@ input_number:
     max: 20
     step: 1
     mode: box
-rest:
-  - resource: https://192.168.10.49:8006/api2/json/nodes/pve/status
-    method: GET
-    headers:
-      Authorization: !secret proxmox_token
-    verify_ssl: false
-    scan_interval: 60
-    sensor:
-      - name: Proxmox CPU
-        unique_id: proxmox_cpu_tctl
-        unit_of_measurement: "°C"
-        device_class: temperature
-        state_class: measurement
-        value_template: >
-          {% set sensors = value_json.data.PveMods_SensorInfo.enhanced_sensors if value_json.data else {} %}
-          {% set ns = namespace(t='') %}
-          {% for chip in sensors.values() %}
-            {% if chip.Tctl is defined %}
-              {% set ns.t = chip.Tctl.input.value | round(1) %}
-            {% endif %}
-          {% endfor %}
-          {{ ns.t }}

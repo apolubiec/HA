@@ -15,7 +15,7 @@ views:
           | int(0) }} W · 🔋 {{ states('sensor.monitor_akumulatora_charge') |
           int(0) }}% · {{ states('sensor.monitor_akumulatora_dc_bus_voltage') |
           float(0) | round(2) }} V · CTEK {{ 'wł.' if
-          is_state('switch.cetek_cetek', 'on') else 'wył.' }} · Inwerter {{
+          is_state('switch.rodos_cetek', 'on') else 'wył.' }} · Inwerter {{
           'wł.' if is_state('switch.inwerter_gc', 'on') else 'wył.' }}
     sections:
       - type: grid
@@ -24,7 +24,7 @@ views:
             heading: Licznik Rodos
             icon: mdi:transmission-tower
           - type: gauge
-            entity: sensor.rodos_moc_a
+            entity: sensor.rodos_licznik_moc_a
             name: Moc
             unit: kW
             min: 0
@@ -38,7 +38,7 @@ views:
               columns: 12
               rows: 3
           - type: gauge
-            entity: sensor.rodos_napiecie_a
+            entity: sensor.rodos_licznik_napiecie_a
             name: Napięcie
             unit: V
             min: 180
@@ -52,7 +52,7 @@ views:
               columns: 6
               rows: 3
           - type: gauge
-            entity: sensor.rodos_prad_a
+            entity: sensor.rodos_licznik_prad_a
             name: Prąd
             unit: A
             min: 0
@@ -66,7 +66,7 @@ views:
               columns: 6
               rows: 3
           - type: tile
-            entity: sensor.rodos_energia
+            entity: sensor.rodos_licznik_energia
             name: Zużyta energia
             icon: mdi:counter
             vertical: true
@@ -215,7 +215,7 @@ views:
             heading: Przełączniki
             icon: mdi:toggle-switch
           - type: tile
-            entity: switch.cetek_cetek
+            entity: switch.rodos_cetek
             name: CTEK
             icon: mdi:power-plug-battery
             vertical: true
@@ -235,7 +235,7 @@ views:
               columns: 6
               rows: 2
           - type: tile
-            entity: sensor.cetek_cetek_moc
+            entity: sensor.rodos_cetek_moc
             name: CTEK moc
             icon: mdi:battery-charging-high
             vertical: true
@@ -243,7 +243,7 @@ views:
               columns: 6
               rows: 2
           - type: tile
-            entity: sensor.cetek_cetek_energia
+            entity: sensor.rodos_cetek_energia
             name: CTEK energia
             icon: mdi:counter
             vertical: true
@@ -263,7 +263,7 @@ views:
               columns: 6
               rows: 2
           - type: tile
-            entity: sensor.gx_device_installed_version
+            entity: sensor.rodos_victron_installed_version
             name: Venus OS
             icon: mdi:update
             vertical: true
@@ -293,11 +293,11 @@ views:
             title: Licznik Rodos (24 h)
             hours_to_show: 24
             entities:
-              - entity: sensor.rodos_moc
+              - entity: sensor.rodos_licznik_moc_a
                 name: Moc
-              - entity: sensor.rodos_napiecie
+              - entity: sensor.rodos_licznik_napiecie_a
                 name: Napięcie
-              - entity: sensor.rodos_prad
+              - entity: sensor.rodos_licznik_prad_a
                 name: Prąd
             grid_options:
               columns: 36
@@ -313,7 +313,7 @@ views:
                 name: PV
               - entity: sensor.monitor_akumulatora_power
                 name: Akumulator
-              - entity: sensor.cetek_cetek_moc
+              - entity: sensor.rodos_cetek_moc
                 name: CTEK
             grid_options:
               columns: 36

@@ -4,12 +4,12 @@
   triggers:
   - trigger: button.pressed
     target:
-      entity_id: event.kuchnia_wlacznik_kuchnia_right_button
+      entity_id: event.kuchnia_wlacznik_right_button
   conditions: []
   actions:
   - action: switch.toggle
     target:
-      entity_id: switch.kuchnia_swiatlo_kuchnia_2
+      entity_id: switch.kuchnia_swiatla_stol
   mode: single
 - id: '1793317884348'
   alias: Kuchnia blaty
@@ -17,12 +17,12 @@
   triggers:
   - trigger: button.pressed
     target:
-      entity_id: event.kuchnia_wlacznik_kuchnia_left_button
+      entity_id: event.kuchnia_wlacznik_left_button
   conditions: []
   actions:
   - action: switch.toggle
     target:
-      entity_id: switch.kuchnia_swiatlo_kuchnia
+      entity_id: switch.kuchnia_swiatla_blaty
   mode: single
 - id: '1793318416220'
   alias: Salon sofa
@@ -30,12 +30,12 @@
   triggers:
   - trigger: button.pressed
     target:
-      entity_id: event.kuchnia_wlacznik_kuchnia_on_button
+      entity_id: event.kuchnia_wlacznik_on_button
   conditions: []
   actions:
   - action: switch.toggle
     target:
-      entity_id: switch.salon_wlacznik_salon_3
+      entity_id: switch.salon_przekaznik_sofa
   mode: single
 - id: '1793318465156'
   alias: Salon tv
@@ -43,12 +43,12 @@
   triggers:
   - trigger: button.pressed
     target:
-      entity_id: event.kuchnia_wlacznik_kuchnia_off_button
+      entity_id: event.kuchnia_wlacznik_off_button
   conditions: []
   actions:
   - action: switch.toggle
     target:
-      entity_id: switch.salon_wlacznik_salon_2
+      entity_id: switch.salon_przekaznik_tv
   mode: single
 - id: '1793319128175'
   alias: Włącz kuchnia i salon
@@ -56,10 +56,10 @@
   triggers:
   - trigger: button.held
     target:
-      entity_id: event.kuchnia_wlacznik_kuchnia_on_button
+      entity_id: event.kuchnia_wlacznik_on_button
   - trigger: event.received
     target:
-      entity_id: event.salon_bilresa_2_przycisk_1
+      entity_id: event.salon_wlacznik_przycisk_1
     options:
       event_type:
       - multi_press_1
@@ -68,9 +68,9 @@
   - action: switch.turn_on
     target:
       entity_id:
-      - switch.salon_wlacznik_salon
-      - switch.kuchnia_swiatlo_kuchnia
-      - switch.kuchnia_swiatlo_kuchnia_2
+      - switch.salon_przekaznik
+      - switch.kuchnia_swiatla_blaty
+      - switch.kuchnia_swiatla_stol
   mode: single
 - id: '1793319231509'
   alias: Wyłącz kuchnia i salon
@@ -78,10 +78,10 @@
   triggers:
   - trigger: button.held
     target:
-      entity_id: event.kuchnia_wlacznik_kuchnia_off_button
+      entity_id: event.kuchnia_wlacznik_off_button
   - trigger: event.received
     target:
-      entity_id: event.salon_bilresa_2_przycisk_2
+      entity_id: event.salon_wlacznik_przycisk_2
     options:
       event_type:
       - multi_press_1
@@ -90,9 +90,9 @@
   - action: switch.turn_off
     target:
       entity_id:
-      - switch.salon_wlacznik_salon
-      - switch.kuchnia_swiatlo_kuchnia
-      - switch.kuchnia_swiatlo_kuchnia_2
+      - switch.salon_przekaznik
+      - switch.kuchnia_swiatla_blaty
+      - switch.kuchnia_swiatla_stol
   mode: single
 - id: '1793350983927'
   alias: Sypialnia wyłącz kuchnia i salon
@@ -100,15 +100,15 @@
   triggers:
   - trigger: button.held
     target:
-      entity_id: event.sypialnia_wlacznik_sypialnia_off_button
+      entity_id: event.sypialnia_wlacznik_off_button
   conditions: []
   actions:
   - action: switch.turn_off
     target:
       entity_id:
-      - switch.salon_wlacznik_salon
-      - switch.kuchnia_swiatlo_kuchnia
-      - switch.kuchnia_swiatlo_kuchnia_2
+      - switch.salon_przekaznik
+      - switch.kuchnia_swiatla_blaty
+      - switch.kuchnia_swiatla_stol
   mode: single
 - id: '1793351104101'
   alias: Sypialnia włącz kuchnia i salon
@@ -116,37 +116,39 @@
   triggers:
   - trigger: button.held
     target:
-      entity_id: event.sypialnia_wlacznik_sypialnia_on_button
+      entity_id: event.sypialnia_wlacznik_on_button
   conditions: []
   actions:
   - action: switch.turn_on
     target:
       entity_id:
-      - switch.salon_wlacznik_salon
-      - switch.kuchnia_swiatlo_kuchnia
-      - switch.kuchnia_swiatlo_kuchnia_2
+      - switch.salon_przekaznik
+      - switch.kuchnia_swiatla_blaty
+      - switch.kuchnia_swiatla_stol
   mode: single
 - id: '1793647357516'
   alias: Radio ciszej
-  description: Lewo ścisza radio, gdy gra. Gdy radio jest wyłączone, przełącza lampki
-    nocne
+  description: Lewo ścisza radio Music Assistant, gdy radio jest włączone. Gdy radio
+    jest wyłączone, przełącza lampki nocne
   triggers:
   - trigger: button.pressed
     target:
-      entity_id: event.sypialnia_wlacznik_sypialnia_left_button
+      entity_id: event.sypialnia_wlacznik_left_button
   conditions: []
   actions:
   - choose:
     - conditions:
       - condition: state
-        entity_id: media_player.sypialnia
+        entity_id: media_player.sypialnia_music_assistant
         state:
         - 'on'
         - playing
+        - paused
+        - idle
       sequence:
       - action: media_player.volume_down
         target:
-          entity_id: media_player.sypialnia
+          entity_id: media_player.sypialnia_music_assistant
     default:
     - action: light.toggle
       target:
@@ -154,25 +156,27 @@
   mode: queued
 - id: '1793647450938'
   alias: Radio głośniej
-  description: Prawo podgłaśnia radio, gdy gra. Gdy radio jest wyłączone, przełącza
-    lampkę Andrzeja
+  description: Prawo podgłaśnia radio Music Assistant, gdy radio jest włączone. Gdy
+    radio jest wyłączone, przełącza lampkę Andrzeja
   triggers:
   - trigger: button.pressed
     target:
-      entity_id: event.sypialnia_wlacznik_sypialnia_right_button
+      entity_id: event.sypialnia_wlacznik_right_button
   conditions: []
   actions:
   - choose:
     - conditions:
       - condition: state
-        entity_id: media_player.sypialnia
+        entity_id: media_player.sypialnia_music_assistant
         state:
         - 'on'
         - playing
+        - paused
+        - idle
       sequence:
       - action: media_player.volume_up
         target:
-          entity_id: media_player.sypialnia
+          entity_id: media_player.sypialnia_music_assistant
     default:
     - action: light.toggle
       target:
@@ -180,29 +184,82 @@
   mode: queued
 - id: '1793960018000'
   alias: Radio
-  description: Przycisk włącza radio w sypialni
+  description: Przycisk włącza radio w sypialni i wznawia kolejkę Music Assistant
+    bez dokładania utworu. Gdy kolejka jest pusta, odtwarza ostatnio dodany utwór.
+    Po włączeniu czeka 3 sekundy, potem ponawia Play co sekundę, aż Yamaha zacznie
+    grać.
   triggers:
   - trigger: button.pressed
     target:
-      entity_id: event.sypialnia_wlacznik_sypialnia_on_button
+      entity_id: event.sypialnia_wlacznik_on_button
   conditions: []
   actions:
   - action: media_player.turn_on
     target:
-      entity_id: media_player.sypialnia
+      entity_id: media_player.sypialnia_music_assistant
+  - action: music_assistant.get_queue
+    target:
+      entity_id: media_player.sypialnia_music_assistant
+    data:
+      limit: 0
+    response_variable: bedroom_queue
+  - if:
+    - '{{ (bedroom_queue[''media_player.sypialnia_music_assistant''][''items''] |
+      int(0)) == 0 or bedroom_queue[''media_player.sypialnia_music_assistant''][''current_item'']
+      is none }}'
+    then:
+    - action: music_assistant.get_library
+      data:
+        config_entry_id: 01MAPT1GQ3NGHBT3Z62KPHK3K4
+        media_type: track
+        limit: 1
+        order_by: timestamp_added_desc
+      response_variable: last_added
+  - delay:
+      seconds: 3
+  - if:
+    - '{{ (bedroom_queue[''media_player.sypialnia_music_assistant''][''items''] |
+      int(0)) == 0 or bedroom_queue[''media_player.sypialnia_music_assistant''][''current_item'']
+      is none }}'
+    then:
+    - action: music_assistant.play_media
+      target:
+        entity_id: media_player.sypialnia_music_assistant
+      data:
+        media_id: '{{ last_added[''items''][0][''uri''] }}'
+        media_type: track
+        enqueue: play
+  - repeat:
+      count: 8
+      sequence:
+      - if:
+        - condition: not
+          conditions:
+          - condition: state
+            entity_id: media_player.sypialnia_music_assistant
+            state: playing
+        then:
+        - action: media_player.media_play
+          target:
+            entity_id: media_player.sypialnia_music_assistant
+        - wait_template: '{{ is_state(''media_player.sypialnia_music_assistant'',
+            ''playing'') }}'
+          timeout:
+            seconds: 1
+          continue_on_timeout: true
   mode: single
 - id: '1793960273688'
   alias: Radio off
-  description: ''
+  description: Przycisk wyłącza radio Music Assistant w sypialni
   triggers:
   - trigger: button.pressed
     target:
-      entity_id: event.sypialnia_wlacznik_sypialnia_off_button
+      entity_id: event.sypialnia_wlacznik_off_button
   conditions: []
   actions:
   - action: media_player.turn_off
     target:
-      entity_id: media_player.sypialnia
+      entity_id: media_player.sypialnia_music_assistant
   mode: single
 - id: '1795172476519'
   alias: Balkony zapalają lampkę nocną
@@ -230,7 +287,7 @@
   triggers:
   - trigger: event.received
     target:
-      entity_id: event.sypialnia_bilresa_1_przycisk_1
+      entity_id: event.sypialnia_wlacznik_bilresa_przycisk_1
     options:
       event_type:
       - multi_press_1
@@ -261,11 +318,11 @@
   triggers:
   - trigger: switch.turned_off
     target:
-      entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+      entity_id: switch.sypialnia_delta_ac_enabled
     id: ac_off
   - trigger: power.crossed_threshold
     target:
-      entity_id: sensor.ecoflow_delta_3_plus_ac_out_power
+      entity_id: sensor.sypialnia_delta_ac_out_power
     options:
       threshold:
         type: below
@@ -294,26 +351,26 @@
       - if:
         - condition: switch.is_off
           target:
-            entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+            entity_id: switch.sypialnia_delta_ac_enabled
         then:
         - action: switch.turn_on
           target:
-            entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+            entity_id: switch.sypialnia_delta_ac_enabled
       - if:
         - condition: switch.is_off
           target:
-            entity_id: switch.ecoflow_delta_3_plus_ac_always_on
+            entity_id: switch.sypialnia_delta_ac_always_on
         then:
         - action: switch.turn_on
           target:
-            entity_id: switch.ecoflow_delta_3_plus_ac_always_on
+            entity_id: switch.sypialnia_delta_ac_always_on
     default:
     - if:
       - condition: trigger
         id: ac_power_lost
       - condition: switch.is_on
         target:
-          entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+          entity_id: switch.sypialnia_delta_ac_enabled
       then:
       - stop: AC jest włączone, spadek mocy nie oznacza wyłączenia wyjścia
     - action: counter.increment
@@ -329,7 +386,7 @@
           entity_id: input_boolean.delta_ac_awaria
       - action: notify.send_message
         target:
-          entity_id: notify.s25
+          entity_id: notify.sypialnia_telefon_andrzej
         data:
           title: Awaria UPS Delta AC
           message: Wyjście AC Delty wyłączyło się 3 razy z rzędu. Automatyczne przywracanie
@@ -344,15 +401,15 @@
       else:
       - action: switch.turn_on
         target:
-          entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+          entity_id: switch.sypialnia_delta_ac_enabled
       - action: switch.turn_on
         target:
-          entity_id: switch.ecoflow_delta_3_plus_ac_always_on
+          entity_id: switch.sypialnia_delta_ac_always_on
       - delay: 00:00:15
       - if:
         - condition: switch.is_off
           target:
-            entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+            entity_id: switch.sypialnia_delta_ac_enabled
         then:
         - action: counter.increment
           target:
@@ -367,7 +424,7 @@
               entity_id: input_boolean.delta_ac_awaria
           - action: notify.send_message
             target:
-              entity_id: notify.s25
+              entity_id: notify.sypialnia_telefon_andrzej
             data:
               title: Awaria UPS Delta AC
               message: Nie udało się utrzymać wyjścia AC Delty po 3 próbach.
@@ -379,7 +436,7 @@
           else:
           - action: switch.turn_on
             target:
-              entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+              entity_id: switch.sypialnia_delta_ac_enabled
   mode: queued
   max: 5
 - id: '1798275677572'
@@ -389,7 +446,7 @@
   triggers:
   - trigger: switch.turned_on
     target:
-      entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+      entity_id: switch.sypialnia_delta_ac_enabled
     options:
       for: 00:02:00
   actions:
@@ -413,11 +470,11 @@
   - if:
     - condition: switch.is_off
       target:
-        entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+        entity_id: switch.sypialnia_delta_ac_enabled
     then:
     - action: switch.turn_on
       target:
-        entity_id: switch.ecoflow_delta_3_plus_ac_enabled
+        entity_id: switch.sypialnia_delta_ac_enabled
   mode: single
 - id: '1798300954421'
   alias: Odśwież stan świateł salon i kuchnia
@@ -430,11 +487,11 @@
   - action: zwave_js.refresh_value
     target:
       entity_id:
-      - switch.salon_wlacznik_salon
-      - switch.salon_wlacznik_salon_2
-      - switch.salon_wlacznik_salon_3
-      - switch.kuchnia_swiatlo_kuchnia
-      - switch.kuchnia_swiatlo_kuchnia_2
+      - switch.salon_przekaznik
+      - switch.salon_przekaznik_tv
+      - switch.salon_przekaznik_sofa
+      - switch.kuchnia_swiatla_blaty
+      - switch.kuchnia_swiatla_stol
   mode: single
 - id: '1798375420453'
   alias: Ładowanie Realme w taniej taryfie G12

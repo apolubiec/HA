@@ -12,16 +12,16 @@ views:
         content: >-
           {% set dzis_kwh = states('sensor.dom_energia_zuzycie_dzis') %} {% set
           dzis_zl = states('sensor.dom_energia_koszt_dzis') %} {% set ca =
-          states('sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_a_cost') |
+          states('sensor.korytarz_licznik_energia_zuzyta_a_cost') |
           float(0) %} {% set cb =
-          states('sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_b_cost') |
+          states('sensor.korytarz_licznik_energia_zuzyta_b_cost') |
           float(0) %} {% set cc =
-          states('sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_c_cost') |
+          states('sensor.korytarz_licznik_energia_zuzyta_c_cost') |
           float(0) %} ## 📊 {% if dzis_kwh | is_number %}{{ dzis_kwh | float |
           round(2) }}{% else %}—{% endif %} kWh dziś · 💰 {% if dzis_zl |
           is_number %}{{ dzis_zl | float | round(2) }}{% else %}{{ (ca + cb +
           cc) | round(2) }} (skumul. fazy){% endif %} zł · 🔋 EcoFlow {{
-          states('sensor.ecoflow_delta_3_plus_battery_level') | int(0) }}% · 🔋
+          states('sensor.sypialnia_delta_battery_level') | int(0) }}% · 🔋
           Wattcycle {{ states('sensor.sypialnia_wattcycle_bateria') | int(0) }}%
     sections:
       - type: grid
@@ -52,33 +52,33 @@ views:
               - condition: or
                 conditions:
                   - condition: numeric_state
-                    entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_a
+                    entity: sensor.korytarz_licznik_napiecie_a
                     below: 200
                   - condition: numeric_state
-                    entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_b
+                    entity: sensor.korytarz_licznik_napiecie_b
                     below: 200
                   - condition: numeric_state
-                    entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_c
+                    entity: sensor.korytarz_licznik_napiecie_c
                     below: 200
                   - condition: state
-                    entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_a
+                    entity: sensor.korytarz_licznik_napiecie_a
                     state: unavailable
                   - condition: state
-                    entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_b
+                    entity: sensor.korytarz_licznik_napiecie_b
                     state: unavailable
                   - condition: state
-                    entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_c
+                    entity: sensor.korytarz_licznik_napiecie_c
                     state: unavailable
             content: >-
               ⚠️ **Niskie napięcie lub zanik fazy:** A {{
-              states('sensor.licznik_3_fazy_kws_306wf_t1_napiecie_a') }} V · B
-              {{ states('sensor.licznik_3_fazy_kws_306wf_t1_napiecie_b') }} V ·
-              C {{ states('sensor.licznik_3_fazy_kws_306wf_t1_napiecie_c') }} V
+              states('sensor.korytarz_licznik_napiecie_a') }} V · B
+              {{ states('sensor.korytarz_licznik_napiecie_b') }} V ·
+              C {{ states('sensor.korytarz_licznik_napiecie_c') }} V
               — sprawdź zabezpieczenia; komputer pracuje z EcoFlow.
           - type: markdown
             visibility:
               - condition: state
-                entity: binary_sensor.licznik_3_fazy_kws_306wf_t1_problem
+                entity: binary_sensor.korytarz_licznik_problem
                 state: 'on'
             content: >-
               ⚠️ **Licznik zgłasza problem** — sprawdź alarmy licznika KWS-306WF
@@ -98,7 +98,7 @@ views:
               columns: 12
               rows: 3
           - type: gauge
-            entity: sensor.licznik_3_fazy_kws_306wf_t1_moc_a
+            entity: sensor.korytarz_licznik_moc_a
             name: Moc A
             unit: kW
             min: 0
@@ -112,7 +112,7 @@ views:
               columns: 4
               rows: 3
           - type: gauge
-            entity: sensor.licznik_3_fazy_kws_306wf_t1_moc_b
+            entity: sensor.korytarz_licznik_moc_b
             name: Moc B
             unit: kW
             min: 0
@@ -126,7 +126,7 @@ views:
               columns: 4
               rows: 3
           - type: gauge
-            entity: sensor.licznik_3_fazy_kws_306wf_t1_moc_c
+            entity: sensor.korytarz_licznik_moc_c
             name: Moc C
             unit: kW
             min: 0
@@ -140,7 +140,7 @@ views:
               columns: 4
               rows: 3
           - type: gauge
-            entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_a
+            entity: sensor.korytarz_licznik_napiecie_a
             name: Napięcie A
             unit: V
             min: 180
@@ -154,7 +154,7 @@ views:
               columns: 4
               rows: 3
           - type: gauge
-            entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_b
+            entity: sensor.korytarz_licznik_napiecie_b
             name: Napięcie B
             unit: V
             min: 180
@@ -168,7 +168,7 @@ views:
               columns: 4
               rows: 3
           - type: gauge
-            entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_c
+            entity: sensor.korytarz_licznik_napiecie_c
             name: Napięcie C
             unit: V
             min: 180
@@ -182,7 +182,7 @@ views:
               columns: 4
               rows: 3
           - type: gauge
-            entity: sensor.licznik_3_fazy_kws_306wf_t1_prad_a
+            entity: sensor.korytarz_licznik_prad_a
             name: Prąd A
             unit: A
             min: 0
@@ -196,7 +196,7 @@ views:
               columns: 4
               rows: 3
           - type: gauge
-            entity: sensor.licznik_3_fazy_kws_306wf_t1_prad_b
+            entity: sensor.korytarz_licznik_prad_b
             name: Prąd B
             unit: A
             min: 0
@@ -210,7 +210,7 @@ views:
               columns: 4
               rows: 3
           - type: gauge
-            entity: sensor.licznik_3_fazy_kws_306wf_t1_prad_c
+            entity: sensor.korytarz_licznik_prad_c
             name: Prąd C
             unit: A
             min: 0
@@ -224,7 +224,7 @@ views:
               columns: 4
               rows: 3
           - type: tile
-            entity: sensor.licznik_3_fazy_kws_306wf_t1_energia
+            entity: sensor.korytarz_licznik_energia
             name: Energia
             icon: mdi:counter
             vertical: true
@@ -232,7 +232,7 @@ views:
               columns: 4
               rows: 2
           - type: tile
-            entity: sensor.licznik_3_fazy_kws_306wf_t1_czestotliwosc
+            entity: sensor.korytarz_licznik_czestotliwosc
             name: Częstotliwość
             icon: mdi:sine-wave
             vertical: true
@@ -240,7 +240,7 @@ views:
               columns: 4
               rows: 2
           - type: tile
-            entity: sensor.licznik_3_fazy_kws_306wf_t1_temperatura
+            entity: sensor.korytarz_licznik_temperatura
             name: Temp. licznika
             icon: mdi:thermometer
             vertical: true
@@ -250,11 +250,11 @@ views:
           - type: markdown
             content: >-
               {% set cena = states('sensor.cena_pradu_g12') %} {% set a =
-              states('sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_a_cost')
+              states('sensor.korytarz_licznik_energia_zuzyta_a_cost')
               | float(0) %} {% set b =
-              states('sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_b_cost')
+              states('sensor.korytarz_licznik_energia_zuzyta_b_cost')
               | float(0) %} {% set c =
-              states('sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_c_cost')
+              states('sensor.korytarz_licznik_energia_zuzyta_c_cost')
               | float(0) %} {% if cena | is_number %}{% if cena | float |
               round(3) <= 0.611 %}🌙 **Noc · {{ cena | float | round(3) }}
               zł/kWh** — dobry moment na pranie, zmywanie i ładowanie.{% else
@@ -275,20 +275,20 @@ views:
           - type: markdown
             visibility:
               - condition: numeric_state
-                entity: sensor.ecoflow_delta_3_plus_battery_level
+                entity: sensor.sypialnia_delta_battery_level
                 below: 30
             content: >-
               ⚠️ **Niski poziom baterii EcoFlow:** {{
-              states('sensor.ecoflow_delta_3_plus_battery_level') }}% — zapisz
+              states('sensor.sypialnia_delta_battery_level') }}% — zapisz
               pracę na komputerze lub podłącz ładowanie.
           - type: markdown
             visibility:
               - condition: state
-                entity: sensor.ecoflow_delta_3_plus_status
+                entity: sensor.sypialnia_delta_status
                 state_not: online
             content: ⚠️ **EcoFlow offline** — dane z chmury EcoFlow są nieaktualne.
           - type: gauge
-            entity: sensor.ecoflow_delta_3_plus_battery_level
+            entity: sensor.sypialnia_delta_battery_level
             name: Bateria
             min: 0
             max: 100
@@ -315,7 +315,7 @@ views:
               columns: 4
               rows: 2
           - type: gauge
-            entity: sensor.ecoflow_delta_3_plus_total_in_power
+            entity: sensor.sypialnia_delta_total_in_power
             name: Wejście
             unit: W
             min: 0
@@ -329,7 +329,7 @@ views:
               columns: 4
               rows: 2
           - type: gauge
-            entity: sensor.ecoflow_delta_3_plus_ac_out_power
+            entity: sensor.sypialnia_delta_ac_out_power
             name: Wyjście AC
             unit: W
             min: 0
@@ -357,7 +357,7 @@ views:
               columns: 4
               rows: 2
           - type: gauge
-            entity: sensor.ecoflow_delta_3_plus_total_out_power
+            entity: sensor.sypialnia_delta_total_out_power
             name: Wyjście łącznie
             unit: W
             min: 0
@@ -372,15 +372,15 @@ views:
               rows: 2
           - type: markdown
             content: >-
-              {% set wej = states('sensor.ecoflow_delta_3_plus_total_in_power')
+              {% set wej = states('sensor.sypialnia_delta_total_in_power')
               | float(0) %} {% set wyj =
-              states('sensor.ecoflow_delta_3_plus_total_out_power') | float(0)
+              states('sensor.sypialnia_delta_total_out_power') | float(0)
               %} {% set b = (wej - wyj) | round(0) %} **Bilans:** wejście {{ wej
               | round(0) }} W − wyjście {{ wyj | round(0) }} W = **{{ '%+d' |
               format(b | int) }} W** {% if b > 5 %}🔋 ładowanie{% elif b < -5
               %}🪫 rozładowanie{% else %}⚖️ równowaga{% endif %}
           - type: tile
-            entity: sensor.ecoflow_delta_3_plus_ac_in_power
+            entity: sensor.sypialnia_delta_ac_in_power
             name: AC wejście
             icon: mdi:power-plug
             vertical: true
@@ -388,7 +388,7 @@ views:
               columns: 4
               rows: 2
           - type: tile
-            entity: sensor.ecoflow_delta_3_plus_battery_charging_state
+            entity: sensor.sypialnia_delta_battery_charging_state
             name: Stan
             icon: mdi:battery-sync
             vertical: true
@@ -396,7 +396,7 @@ views:
               columns: 4
               rows: 2
           - type: tile
-            entity: sensor.ecoflow_delta_3_plus_discharge_remaining_time
+            entity: sensor.sypialnia_delta_discharge_remaining_time
             name: Do rozład.
             icon: mdi:timer-sand
             vertical: true
@@ -404,7 +404,7 @@ views:
               columns: 4
               rows: 2
           - type: tile
-            entity: sensor.ecoflow_delta_3_plus_battery_temperature
+            entity: sensor.sypialnia_delta_battery_temperature
             name: Temp.
             icon: mdi:thermometer
             vertical: true
@@ -412,7 +412,7 @@ views:
               columns: 4
               rows: 2
           - type: tile
-            entity: sensor.ecoflow_delta_3_plus_cycles
+            entity: sensor.sypialnia_delta_cycles
             name: Cykle
             icon: mdi:battery-heart-variant
             vertical: true
@@ -516,7 +516,7 @@ views:
           - type: markdown
             content: >-
               {%- set eco =
-              states('sensor.ecoflow_delta_3_plus_main_battery_level') -%}
+              states('sensor.sypialnia_delta_main_battery_level') -%}
 
               {%- set wc =
               states('sensor.sypialnia_wattcycle_energia_zmagazynowana') -%}
@@ -530,7 +530,7 @@ views:
               {%- set soc = suma / (1024 + 5120) * 100 -%}
 
               {%- set wyj =
-              states('sensor.ecoflow_delta_3_plus_total_out_power') | float(0)
+              states('sensor.sypialnia_delta_total_out_power') | float(0)
               -%}
 
               **System łącznie:** {{ '%.2f' | format(suma / 1000) }} kWh · **{{
@@ -563,7 +563,7 @@ views:
             heading_style: subtitle
             icon: mdi:tune-variant
           - type: tile
-            entity: select.ecoflow_delta_3_plus_energy_strategy
+            entity: select.sypialnia_delta_energy_strategy
             name: Strategia energii
             icon: mdi:strategy
             features:
@@ -571,7 +571,7 @@ views:
             grid_options:
               columns: 12
           - type: tile
-            entity: switch.ecoflow_delta_3_plus_x_boost_enabled
+            entity: switch.sypialnia_delta_x_boost_enabled
             name: X-Boost
             icon: mdi:rocket-launch-outline
             vertical: true
@@ -581,7 +581,7 @@ views:
               columns: 3
               rows: 2
           - type: tile
-            entity: switch.ecoflow_delta_3_plus_usb_enabled
+            entity: switch.sypialnia_delta_usb_enabled
             name: USB
             icon: mdi:usb-port
             vertical: true
@@ -591,7 +591,7 @@ views:
               columns: 3
               rows: 2
           - type: tile
-            entity: switch.ecoflow_delta_3_plus_dc_12v_enabled
+            entity: switch.sypialnia_delta_dc_12v_enabled
             name: DC 12 V
             icon: mdi:car-battery
             vertical: true
@@ -606,7 +606,7 @@ views:
             heading: Przełączniki
             icon: mdi:toggle-switch
           - type: tile
-            entity: event.salon_bilresa_2_przycisk_1
+            entity: event.salon_wlacznik_przycisk_1
             name: BILRESA 2 p1
             icon: mdi:gesture-tap-button
             vertical: true
@@ -614,7 +614,7 @@ views:
               columns: 3
               rows: 2
           - type: tile
-            entity: event.salon_bilresa_2_przycisk_2
+            entity: event.salon_wlacznik_przycisk_2
             name: BILRESA 2 p2
             icon: mdi:gesture-tap-button
             vertical: true
@@ -625,7 +625,7 @@ views:
             grid_options:
               columns: 3
               rows: 2
-            entity: event.sypialnia_bilresa_1_przycisk_1
+            entity: event.sypialnia_wlacznik_bilresa_przycisk_1
             name: BILRESA 1 p1
             icon: mdi:gesture-tap-button
             vertical: true
@@ -634,7 +634,7 @@ views:
             grid_options:
               columns: 3
               rows: 2
-            entity: event.sypialnia_bilresa_1_przycisk_2
+            entity: event.sypialnia_wlacznik_bilresa_przycisk_2
             name: BILRESA 1 p2
             icon: mdi:gesture-tap-button
             vertical: true
@@ -651,7 +651,7 @@ views:
               action: toggle
             features_position: bottom
           - type: tile
-            entity: switch.kuchnia_swiatlo_kuchnia_2
+            entity: switch.kuchnia_swiatla_stol
             name: Stół
             icon: mdi:ceiling-light
             vertical: true
@@ -661,7 +661,7 @@ views:
               columns: 3
               rows: 2
           - type: tile
-            entity: switch.salon_wlacznik_salon
+            entity: switch.salon_przekaznik
             name: Salon
             icon: mdi:ceiling-light
             vertical: true
@@ -671,7 +671,7 @@ views:
               columns: 3
               rows: 2
           - type: tile
-            entity: switch.salon_wlacznik_salon_2
+            entity: switch.salon_przekaznik_tv
             name: Tv
             icon: mdi:television
             vertical: true
@@ -681,7 +681,7 @@ views:
               columns: 3
               rows: 2
           - type: tile
-            entity: switch.salon_wlacznik_salon_3
+            entity: switch.salon_przekaznik_sofa
             name: Sofa
             icon: mdi:sofa
             vertical: true
@@ -691,7 +691,7 @@ views:
               columns: 3
               rows: 2
           - type: tile
-            entity: switch.pokoj_macka_swiatlo_maciej
+            entity: switch.pokoj_macka_swiatlo
             name: Maciej
             icon: mdi:lightbulb
             vertical: true
@@ -701,7 +701,7 @@ views:
               columns: 3
               rows: 2
           - type: tile
-            entity: switch.pokoj_milosza_swiatlo_milosz
+            entity: switch.pokoj_milosza_swiatlo
             name: Miłosz
             icon: mdi:lightbulb
             vertical: true
@@ -711,7 +711,7 @@ views:
               columns: 3
               rows: 2
           - type: tile
-            entity: switch.pokoj_milosza_swiatlo_milosz_1
+            entity: switch.pokoj_milosza_swiatlo_1
             name: Miłosz 1
             icon: mdi:lightbulb
             vertical: true
@@ -721,7 +721,7 @@ views:
               columns: 3
               rows: 2
           - type: tile
-            entity: switch.pokoj_milosza_swiatlo_milosz_2
+            entity: switch.pokoj_milosza_swiatlo_2
             name: Miłosz 2
             icon: mdi:lightbulb
             vertical: true
@@ -805,7 +805,7 @@ views:
               columns: 4
               rows: 2
           - type: tile
-            entity: binary_sensor.korytarz_czujnik_korytarz_sensor_state_any
+            entity: binary_sensor.korytarz_czujnik_sensor_state_any
             name: Ruch korytarz
             icon: mdi:motion-sensor
             vertical: true
@@ -813,7 +813,7 @@ views:
               columns: 4
               rows: 2
           - type: tile
-            entity: sensor.korytarz_czujnik_korytarz_air_temperature
+            entity: sensor.korytarz_czujnik_air_temperature
             name: Temp. korytarz
             icon: mdi:thermometer
             vertical: true
@@ -821,7 +821,7 @@ views:
               columns: 4
               rows: 2
           - type: tile
-            entity: sensor.korytarz_czujnik_korytarz_humidity
+            entity: sensor.korytarz_czujnik_humidity
             name: Wilgotność
             icon: mdi:water-percent
             vertical: true
@@ -829,7 +829,7 @@ views:
               columns: 4
               rows: 2
           - type: tile
-            entity: sensor.korytarz_czujnik_korytarz_illuminance
+            entity: sensor.korytarz_czujnik_illuminance
             name: Jasność
             icon: mdi:brightness-5
             vertical: true
@@ -837,7 +837,7 @@ views:
               columns: 4
               rows: 2
           - type: tile
-            entity: sensor.home_assistant_connect_zwa_2_status
+            entity: sensor.siec_koordynator_z_wave_status
             name: Centrala
             icon: mdi:z-wave
             vertical: true
@@ -858,15 +858,7 @@ views:
             heading: Nowe
             icon: mdi:plus-box
           - type: tile
-            entity: sensor.proxmox_cpu
-            name: Proxmox CPU
-            icon: mdi:cpu-64-bit
-            vertical: true
-            grid_options:
-              columns: 3
-              rows: 2
-          - type: tile
-            entity: binary_sensor.slzb_mr3u_ethernet
+            entity: binary_sensor.siec_slzb_ethernet
             name: SLZB Ethernet
             icon: mdi:ethernet
             vertical: true
@@ -874,7 +866,7 @@ views:
               columns: 3
               rows: 2
           - type: tile
-            entity: binary_sensor.slzb_mr3u_internet
+            entity: binary_sensor.siec_slzb_internet
             name: SLZB internet
             icon: mdi:web
             vertical: true
@@ -882,7 +874,7 @@ views:
               columns: 3
               rows: 2
           - type: tile
-            entity: sensor.slzb_mr3u_core_chip_temp
+            entity: sensor.siec_slzb_core_chip_temp
             name: SLZB temp.
             icon: mdi:thermometer
             vertical: true
@@ -890,7 +882,7 @@ views:
               columns: 3
               rows: 2
           - type: tile
-            entity: fan.klarta_forste_4_oczyszczacz_powietrza
+            entity: fan.sypialnia_oczyszczacz_oczyszczacz_powietrza
             name: Klarta
             icon: mdi:air-purifier
             vertical: true
@@ -900,7 +892,7 @@ views:
               columns: 3
               rows: 2
           - type: tile
-            entity: sensor.klarta_forste_4_pm2_5_2
+            entity: sensor.sypialnia_oczyszczacz_pm2_5_2
             name: PM2.5
             icon: mdi:blur
             vertical: true
@@ -908,7 +900,7 @@ views:
               columns: 3
               rows: 2
           - type: tile
-            entity: sensor.klarta_forste_4_temperatura_2
+            entity: sensor.sypialnia_oczyszczacz_temperatura_2
             name: Klarta temp.
             icon: mdi:thermometer
             vertical: true
@@ -946,7 +938,7 @@ views:
             heading: Baterie
             icon: mdi:battery
           - type: tile
-            entity: sensor.ecoflow_delta_3_plus_battery_level
+            entity: sensor.sypialnia_delta_battery_level
             name: EcoFlow
             icon: mdi:battery
             vertical: true
@@ -970,7 +962,7 @@ views:
               columns: 2
               rows: 2
           - type: tile
-            entity: sensor.korytarz_czujnik_korytarz_battery_level
+            entity: sensor.korytarz_czujnik_battery_level
             name: Korytarz
             icon: mdi:battery
             vertical: true
@@ -978,7 +970,7 @@ views:
               columns: 2
               rows: 2
           - type: tile
-            entity: sensor.kuchnia_wlacznik_kuchnia_bateria
+            entity: sensor.kuchnia_wlacznik_bateria
             name: Włącznik kuchnia
             icon: mdi:battery
             vertical: true
@@ -986,7 +978,7 @@ views:
               columns: 2
               rows: 2
           - type: tile
-            entity: sensor.sypialnia_wlacznik_sypialnia_bateria
+            entity: sensor.sypialnia_wlacznik_bateria
             name: Włącznik sypialnia
             icon: mdi:battery
             vertical: true
@@ -1013,7 +1005,7 @@ views:
             grid_options:
               columns: 3
               rows: 2
-            entity: sensor.salon_bilresa_2_bateria
+            entity: sensor.salon_wlacznik_bateria
             name: Bilresa 2
             icon: mdi:battery
             vertical: true
@@ -1022,7 +1014,7 @@ views:
             grid_options:
               columns: 3
               rows: 2
-            entity: sensor.sypialnia_bilresa_1_bateria
+            entity: sensor.sypialnia_wlacznik_bilresa_bateria
             name: Bilresa 1
             icon: mdi:battery
             vertical: true
@@ -1036,11 +1028,11 @@ views:
             entities:
               - entity: sensor.licznik_moc_laczna_suma_faz
                 name: Łącznie
-              - entity: sensor.licznik_3_fazy_kws_306wf_t1_moc_a
+              - entity: sensor.korytarz_licznik_moc_a
                 name: A
-              - entity: sensor.licznik_3_fazy_kws_306wf_t1_moc_b
+              - entity: sensor.korytarz_licznik_moc_b
                 name: B
-              - entity: sensor.licznik_3_fazy_kws_306wf_t1_moc_c
+              - entity: sensor.korytarz_licznik_moc_c
                 name: C
             grid_options:
               columns: 36
@@ -1052,11 +1044,11 @@ views:
             title: Napięcia faz (24 h)
             hours_to_show: 24
             entities:
-              - entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_a
+              - entity: sensor.korytarz_licznik_napiecie_a
                 name: A
-              - entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_b
+              - entity: sensor.korytarz_licznik_napiecie_b
                 name: B
-              - entity: sensor.licznik_3_fazy_kws_306wf_t1_napiecie_c
+              - entity: sensor.korytarz_licznik_napiecie_c
                 name: C
             grid_options:
               columns: 36
@@ -1068,11 +1060,11 @@ views:
             title: EcoFlow (24 h)
             hours_to_show: 24
             entities:
-              - entity: sensor.ecoflow_delta_3_plus_battery_level
+              - entity: sensor.sypialnia_delta_battery_level
                 name: Bateria
               - entity: sensor.ecoflow_moc_pv_wyliczona
                 name: PV
-              - entity: sensor.ecoflow_delta_3_plus_ac_out_power
+              - entity: sensor.sypialnia_delta_ac_out_power
                 name: AC wyjście
             grid_options:
               columns: 36
@@ -1083,11 +1075,11 @@ views:
           - type: statistics-graph
             title: Energia dzienna (7 dni)
             entities:
-              - entity: sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_a
+              - entity: sensor.korytarz_licznik_energia_zuzyta_a
                 name: A
-              - entity: sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_b
+              - entity: sensor.korytarz_licznik_energia_zuzyta_b
                 name: B
-              - entity: sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_c
+              - entity: sensor.korytarz_licznik_energia_zuzyta_c
                 name: C
               - entity: sensor.ecoflow_energia_pv_wyliczona
                 name: EcoFlow PV
@@ -1105,11 +1097,11 @@ views:
           - type: statistics-graph
             title: Koszt dzienny (7 dni)
             entities:
-              - entity: sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_a_cost
+              - entity: sensor.korytarz_licznik_energia_zuzyta_a_cost
                 name: A
-              - entity: sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_b_cost
+              - entity: sensor.korytarz_licznik_energia_zuzyta_b_cost
                 name: B
-              - entity: sensor.licznik_3_fazy_kws_306wf_t1_energia_zuzyta_c_cost
+              - entity: sensor.korytarz_licznik_energia_zuzyta_c_cost
                 name: C
             stat_types:
               - change

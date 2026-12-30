@@ -1847,12 +1847,12 @@
       "category": "media",
       "area": "Sypialnia",
       "manufacturer": "Sony Corporation",
-      "model": "KDL-32W700B",
+      "model": "KD-49XE7005",
       "model_id": null,
       "serial_number": null,
       "production_date": null,
       "hardware_version": null,
-      "software_version": null,
+      "software_version": "v8.933-1000-4.000-0000",
       "mac_addresses": [
         "70:26:05:4e:f9:31"
       ],
@@ -1863,7 +1863,9 @@
       "disabled": false,
       "notes": [
         "Numer seryjny nie był dostępny w odczytanych źródłach.",
-        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego."
+        "Data produkcji nie była dostępna i nie dało się jej wiarygodnie odczytać z numeru seryjnego.",
+        "Odczyt z ekranu 2026-12-30: model KD-49XE7005, firmware v8.933-1000-4.000-0000. To telewizor z 2017 na Linuksie, bez Androida i bez ADB.",
+        "Opis UPnP nadal podaje modelName KDL-32W700B, dlatego rejestr Home Assistanta trzyma stary model. Sterowanie IP Sony nie działa: otwarty jest tylko DLNA na porcie 2870."
       ]
     },
     {
@@ -3608,15 +3610,15 @@
       "name": null,
       "hostname": null,
       "mac": "70:26:05:4e:f9:31",
-      "ip": "192.168.10.177",
+      "ip": "192.168.10.179",
       "fixed_ip": null,
       "manufacturer_oui": "SONY Visual Products Inc.",
       "network": null,
       "wired": true,
       "guest": false,
-      "currently_online": false,
+      "currently_online": true,
       "first_seen": "2021-11-30T12:25:05+01:00",
-      "last_seen": "2026-12-26T16:10:42+01:00",
+      "last_seen": "2026-12-30T08:56:00+01:00",
       "serial_number": null,
       "production_date": null,
       "notes": [
