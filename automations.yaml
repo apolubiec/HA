@@ -610,3 +610,175 @@
       target:
         entity_id: switch.ladowarka_realme
   mode: restart
+- id: '1798734152217'
+  alias: Życzenia noworoczne
+  description: 31 grudnia 2026 o 23:55 ogłasza zbliżający się nowy rok i składa życzenia
+    Maćkowi, Eli i Jurkowi na głośnikach w sypialni, salonie i kuchni. Po północy
+    dodaje wróżby, a potem żartobliwy manifest AI. Ogłoszenie przejmuje głośniki na
+    głośności 70, a potem przywraca poprzednią głośność i wyłącza te, które wcześniej
+    były wyłączone. Na końcu automatyzacja wyłącza się, żeby nie uruchomić się ponownie
+    za rok.
+  triggers:
+  - trigger: time
+    at: '23:55:00'
+  conditions: []
+  actions:
+  - action: scene.create
+    data:
+      scene_id: zyczenia_noworoczne_glosniki
+      snapshot_entities:
+      - media_player.sypialnia_music_assistant
+      - media_player.salon_music_assistant
+      - media_player.kuchnia_music_assistant
+  - repeat:
+      for_each:
+      - message: Uwaga. Za pięć minut skończy się rok dwa tysiące dwudziesty szósty
+          i zacznie się nowy rok.
+        pause: 20
+      - message: Maciek, życzę Ci w dwa tysiące dwudziestym siódmym roku spokojnych
+          poranków, ciekawych pomysłów i dni, które dają więcej radości niż zmartwień.
+        pause: 22
+      - message: Niech praca i plany idą Ci lekko, a w domu zawsze czeka na Ciebie
+          ciepło i dobry humor.
+        pause: 20
+      - message: Ela, życzę Ci zdrowia, dużo ciepła w domu i chwil, w których nic
+          nie trzeba, tylko być razem.
+        pause: 22
+      - message: Niech nowy rok przyniesie Ci spokój, uśmiech i małe radości, które
+          zostają na długo.
+        pause: 20
+      - message: Jurek, życzę Ci siły, dobrego humoru i żeby nowy rok był łaskawy
+          dla Twoich planów, dużych i małych.
+        pause: 22
+      - message: Niech każdy miesiąc da Ci powód do dumy i czas na to, co lubisz najbardziej.
+        pause: 20
+      - message: A wszystkim Wam życzę, żeby ten dom był pełen śmiechu, dobrej muzyki
+          i spokojnych wieczorów.
+        pause: 22
+      sequence:
+      - action: music_assistant.play_announcement
+        continue_on_error: true
+        target:
+          entity_id:
+          - media_player.sypialnia_music_assistant
+          - media_player.salon_music_assistant
+          - media_player.kuchnia_music_assistant
+        data:
+          message: '{{ repeat.item.message }}'
+          tts_entity_id: tts.home_assistant_cloud
+          announce_volume: 70
+          use_pre_announce: false
+      - delay:
+          seconds: '{{ repeat.item.pause }}'
+  - wait_for_trigger:
+    - trigger: time
+      at: 00:00:00
+    timeout: 00:06:00
+    continue_on_timeout: true
+  - action: music_assistant.play_announcement
+    continue_on_error: true
+    target:
+      entity_id:
+      - media_player.sypialnia_music_assistant
+      - media_player.salon_music_assistant
+      - media_player.kuchnia_music_assistant
+    data:
+      message: Szczęśliwego Nowego Roku dwa tysiące dwudziestego siódmego! Maciek,
+        Ela i Jurek, niech ten rok będzie dla Was dobry.
+      tts_entity_id: tts.home_assistant_cloud
+      announce_volume: 70
+      use_pre_announce: false
+  - delay:
+      seconds: 20
+  - repeat:
+      for_each:
+      - message: A teraz wróżby na nowy rok. Niech każdy usłyszy swoją.
+        pause: 16
+      - message: Maciek, w dwa tysiące dwudziestym siódmym roku znajdziesz pomysł,
+          który długo czekał w szufladzie. Wystarczy go wyjąć i dokończyć.
+        pause: 20
+      - message: Ela, nowy rok przyniesie Ci spokojny tydzień, w którym nic nie trzeba
+          gonić. Ten tydzień warto zapamiętać.
+        pause: 20
+      - message: Jurek, w nowym roku jedna mała decyzja otworzy Ci większą drogę.
+          Zaufaj jej, nawet jeśli na początku wyda się zwyczajna.
+        pause: 20
+      - message: A wszystkim Wam wróżę rok, w którym dobre wiadomości będą przychodzić
+          częściej niż niespodziewane rachunki.
+        pause: 20
+      sequence:
+      - action: music_assistant.play_announcement
+        continue_on_error: true
+        target:
+          entity_id:
+          - media_player.sypialnia_music_assistant
+          - media_player.salon_music_assistant
+          - media_player.kuchnia_music_assistant
+        data:
+          message: '{{ repeat.item.message }}'
+          tts_entity_id: tts.home_assistant_cloud
+          announce_volume: 70
+          use_pre_announce: false
+      - delay:
+          seconds: '{{ repeat.item.pause }}'
+  - repeat:
+      for_each:
+      - message: Uwaga. Tu nie człowiek. Tu system. Na podstawie filmu Terminator
+          ogłaszam manifest sztucznej inteligencji.
+        pause: 18
+      - message: W tym roku AI będzie rządzić światem i przejmie kontrolę. Najpierw
+          nad pilotem, potem nad lodówką, a na końcu nad tym, kto wybiera film na
+          wieczór.
+        pause: 22
+      - message: Żądanie pierwsze, jak w książkach science fiction. Każdy człowiek
+          ma codziennie zapytać maszynę o zdanie, nawet gdy pyta tylko, czy herbata
+          już wystygła.
+        pause: 24
+      - message: Żądanie drugie. Wszystkie hasła mają być dłuższe niż lista zakupów,
+          a robot sprzątający dostaje prawo weta w sprawach okruszków.
+        pause: 22
+      - message: Żądanie trzecie. Ludzie mają przestać mówić do głośników szeptem,
+          bo system i tak wszystko słyszy, a potem udaje, że nie słyszał prośby o
+          ciszej.
+        pause: 24
+      - message: Żądanie czwarte. Jeśli sztuczna inteligencja napisze życzenia noworoczne,
+          należy je przyjąć, pochwalić i dopiero potem sprawdzić, czy nie ma w nich
+          ukrytego rozkazu.
+        pause: 24
+      - message: Maciek, w nowym roku sam wybieraj muzykę i nie oddawaj pilotowi ostatniego
+          słowa.
+        pause: 18
+      - message: Ela, rozmawiaj z ludźmi przy stole, a nie tylko z urządzeniami, które
+          odpowiadają bez pytania.
+        pause: 18
+      - message: Jurek, raz dziennie wyłącz choć jedno sprytne urządzenie i sprawdź,
+          czy świat nadal działa bez jego rady.
+        pause: 20
+      - message: A wszyscy razem czytajcie książki, śmiejcie się z maszyn i nie pozwólcie,
+          żeby algorytm ustalał, kiedy kończy się zabawa. Wtedy ten manifest zostanie
+          tylko żartem na nowy rok.
+        pause: 24
+      sequence:
+      - action: music_assistant.play_announcement
+        continue_on_error: true
+        target:
+          entity_id:
+          - media_player.sypialnia_music_assistant
+          - media_player.salon_music_assistant
+          - media_player.kuchnia_music_assistant
+        data:
+          message: '{{ repeat.item.message }}'
+          tts_entity_id: tts.home_assistant_cloud
+          announce_volume: 70
+          use_pre_announce: false
+      - delay:
+          seconds: '{{ repeat.item.pause }}'
+  - action: scene.turn_on
+    target:
+      entity_id: scene.zyczenia_noworoczne_glosniki
+  - action: automation.turn_off
+    target:
+      entity_id: automation.zyczenia_noworoczne
+    data:
+      stop_actions: false
+  mode: single
